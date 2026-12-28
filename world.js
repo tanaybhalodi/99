@@ -101,7 +101,7 @@ const LAND = () => [
   [S.filter + .02, Y.f1 + 1.8, 8.4, 13.4, 3, .18, 0], [S.filter + .14, Y.f1, 6.8, 10.9, 3.6, .19, 0], [S.filter + .36, Y.f1 - .5, 6.8, 10.9, 3.2, .19, 0], [S.filter + .6, Y.f2, 6.8, 10.9, 3.4, -.19, 0], [S.filter + .8, Y.f2 - .7, 7.2, 11.5, 2.6, -.19, 0],
   [S.fill, Y.fill + 2.28, 8.1, 13.4, 2.4, .175, 0], [S.fill + .8, Y.fill + 2.24, 7.8, 13, 1.9, .175, 0],
   [S.packs, Y.stage + 2, 7.6, 12.2, 2, .2, 0], [S.packs + .8, Y.stage + 2, 7.6, 12.2, 2, .2, 0], [S.quality, Y.glass - .35, 9.1, 14.9, 1, .222, .01], [S.quality + .8, Y.glass - .4, 8.9, 14.5, .6, .222, .01],
-  [S.recipes, Y.pan + 2.35, 9.7, 15.4, 8.2, .19, -.02], [S.recipes + .215, Y.pan + 2.35, 9.5, 15.2, 7.8, .19, -.02], [S.recipes + .285, Y.pan + 1.1, 7.6, 12.2, 7.6, .19, -.02], [S.recipes + .385, Y.pan + 2.7, 5.9, 9.6, 6.4, .17, -.02], [S.recipes + .515, Y.pan + 3.2, 11, 9.4, 5.4, 0, -.02], [S.recipes + .8, Y.pan + 3.4, 11.4, 9.6, 5.2, 0, -.02],
+  [S.recipes, Y.pan + 2.35, 9.7, 15.4, 8.2, .19, -.02], [S.recipes + .194, Y.pan + 2.35, 9.5, 15.2, 7.8, .19, -.02], [S.recipes + .257, Y.pan + 1.1, 7.6, 12.2, 7.6, .19, -.02], [S.recipes + .347, Y.pan + 2.7, 5.9, 9.6, 6.4, .17, -.02], [S.recipes + .464, Y.pan + 3.2, 11, 9.4, 5.4, 0, -.02], [S.recipes + .8, Y.pan + 3.4, 11.4, 9.6, 5.2, 0, -.02],
   [S.enquiry, Y.wall + 3.4, 13.4, 10, 2.6, 0, -.235], [S.enquiry + .2, Y.wall + 3.1, 12.6, 10, 2.4, 0, -.2], [S.enquiry + 1, Y.wall + 1.6, 12.4, 10, 2.8, 0, .02]];
 /* tall screens: text sits under the object, so find the closest camera that keeps these points between the header and the text */
 const probe = new THREE.PerspectiveCamera(30, 1, 1, 200), PV = V();
@@ -117,7 +117,7 @@ const TALL = () => { const L = (id, i = 0) => site.low(id, i) - 12, land = [[3.3
     fit(S.filter + .1, L('filter'), Y.f1, 4.6, cone), fit(S.filter + .4, L('filter'), Y.f1 - .1, 4.2, cone), fit(S.filter + .6, L('filter', 1), Y.f2, 4.4, cone), fit(S.filter + .8, L('filter', 1), Y.f2 - .1, 3.6, cone),
     fit(S.fill, L('fill'), Y.fill, 4.2, line, undefined, .95, -.10), fit(S.fill + .8, L('fill'), Y.fill, 3.4, line, undefined, .95, -.10),
     fit(S.packs, L('packs'), Y.stage + 2, 2, packs), fit(S.packs + .8, L('packs'), Y.stage + 2, 2, packs), fit(S.quality, L('quality'), Y.glass, 1, tubes), fit(S.quality + .8, L('quality'), Y.glass, .6, tubes),
-    fit(S.recipes, L('recipes'), Y.pan + 1.8, 13, making), fit(S.recipes + .215, L('recipes'), Y.pan + 1.8, 12.5, making), fit(S.recipes + .285, L('recipes'), Y.pan + .7, 12.5, wok), fit(S.recipes + .385, L('recipes'), Y.pan + .9, 11.5, lifted), [S.recipes + .515, Y.pan + 3.2, 12.4, 9.6, 5.6, 0, 0], [S.recipes + .8, Y.pan + 3.4, 12.8, 9.8, 5.4, 0, 0],
+    fit(S.recipes, L('recipes'), Y.pan + 1.8, 13, making), fit(S.recipes + .194, L('recipes'), Y.pan + 1.8, 12.5, making), fit(S.recipes + .257, L('recipes'), Y.pan + .7, 12.5, wok), fit(S.recipes + .347, L('recipes'), Y.pan + .9, 11.5, lifted), [S.recipes + .464, Y.pan + 3.2, 12.4, 9.6, 5.6, 0, 0], [S.recipes + .8, Y.pan + 3.4, 12.8, 9.8, 5.4, 0, 0],
     fit(S.enquiry, h * 1.02, Y.wall + 2.5, 2.6, [[4.3, 0, 0], [0, 4.7, -9.9], [0, -3.6, 1.4]], site.intro()), fit(S.enquiry + .2, h * 1.02, Y.wall + 2.5, 2.4, [[4.3, 0, 0], [0, 4.7, -9.9], [0, -3.6, 1.4]], site.intro()), [S.enquiry + 1, Y.wall + 1.6, 12.4, 10, 2.8, 0, 0]]; };
 let view, seen = -1;
 /* the picture is always drawn at the full sharpness of the screen, also while scrolling */

@@ -232,7 +232,7 @@ main{position:relative}
 <!-- recipes: the picture fills the card, the name sits on glass over it -->
 <style>
 .deck{position:absolute;inset:0;perspective:1500px;transform-style:preserve-3d;pointer-events:none}
-.card{--w:clamp(250px,24.5vw,384px);position:absolute;left:50%;top:50%;width:var(--w);aspect-ratio:.80;margin:calc(var(--w)*-.60) 0 0 calc(var(--w)*-.5);padding:0;border:0;border-radius:32px;overflow:hidden;background:var(--c);color:#fff;text-align:left;cursor:pointer;box-shadow:0 40px 80px -20px #2b0600b3;pointer-events:auto;will-change:transform;visibility:hidden}
+.card{--w:clamp(250px,24.5vw,384px);position:absolute;left:50%;top:50%;width:var(--w);aspect-ratio:.80;margin:calc(var(--w)*-.60) 0 0 calc(var(--w)*-.5);padding:0;border:0;border-radius:32px;overflow:hidden;background:var(--c);color:#fff;text-align:left;cursor:pointer;box-shadow:0 36px 46px -28px #2b0600d9;pointer-events:auto;will-change:transform;visibility:hidden}
 .card::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:linear-gradient(148deg,#fffffff2,#ffffff4d 24%,#ffffff26 55%,#ffffffa6);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
 .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .card span{position:absolute;inset:auto 11px 11px;padding:15px 19px 14px;line-height:1.3;border-radius:23px;--g:34,14,5;--a:.34}
@@ -242,9 +242,9 @@ main{position:relative}
 .card:hover u{text-decoration:underline;text-underline-offset:4px}
 @media(max-aspect-ratio:1/1){.card{--w:min(80vw,440px,calc((100svh - 236px)*.8))}}
 </style>
-<section class="scene" id="s-recipes" data-scene="Recipes" data-at=".17" style="--h:620vh"><div class="pin">
+<section class="scene" id="s-recipes" data-scene="Recipes" data-at=".153" style="--h:678vh"><div class="pin">
   <img class="still" src="scene-cook.webp" alt="" loading="lazy">
-  <div class="say glass amber" data-r="-.2 .05 .48 .55"><h2>Now cook with it</h2><p>Bhajiya first, then four dishes from Saurashtra, all made for groundnut oil.</p><div class="chips" data-on=".04 .15 .37"><span>Dip in besan</span><span>Deep fry</span><span>Lift out</span></div></div>
+  <div class="say glass amber" data-r="-.2 .045 .432 .495"><h2>Now cook with it</h2><p>Bhajiya first, then four dishes from Saurashtra, all made for groundnut oil.</p><div class="chips" data-on=".036 .135 .333"><span>Dip in besan</span><span>Deep fry</span><span>Lift out</span></div></div>
   <div class="deck" id="deck"></div>
 </div></section>
 
@@ -339,7 +339,7 @@ dialog.lab{width:min(780px,calc(100vw - 20px))}.lab .wrap{width:100%;padding:12p
 .flat .pin>*{grid-area:auto}.flat [data-r]{opacity:1!important;transform:none!important;visibility:visible!important}
 .flat .hot .pin{background:radial-gradient(circle at 60% 40%,#e8871b,#7a2a06 85%)}.flat .sun .pin{background:linear-gradient(#ffd23c,#f39a06)}.flat .last{background:linear-gradient(#ffec57,#ffb000)}
 .flat .still{display:block;max-height:52vh;width:auto;margin:auto;border-radius:20px}
-.flat .deck{position:static;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}.flat .card{position:relative;left:0;top:0;margin:0;width:auto;visibility:visible!important;transform:none!important;opacity:1!important}.flat .intro{min-height:0;padding-bottom:40px}.flat .outro{min-height:0;padding-top:40px}
+.flat .deck{position:static;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}.flat .card{position:relative;left:0;top:0;margin:0;width:auto;visibility:visible!important;transform:none!important;opacity:1!important}@media(min-width:1000px){.flat .card b{font-size:clamp(20px,1.62vw,28px)}.flat .card span{padding:12px 15px 10px}}.flat .intro{min-height:0;padding-bottom:40px}.flat .outro{min-height:0;padding-top:40px}
 </style>
 <dialog class="glass l" id="dish" aria-labelledby="dish-name"></dialog>
 
