@@ -234,16 +234,17 @@ main{position:relative}
 .deck{position:absolute;inset:0;perspective:1500px;transform-style:preserve-3d;pointer-events:none}
 .card{--w:clamp(250px,24.5vw,384px);position:absolute;left:50%;top:50%;width:var(--w);aspect-ratio:.80;margin:calc(var(--w)*-.60) 0 0 calc(var(--w)*-.5);padding:0;border:0;border-radius:32px;overflow:hidden;background:var(--c);color:#fff;text-align:left;cursor:pointer;box-shadow:0 40px 80px -20px #2b0600b3;pointer-events:auto;will-change:transform;visibility:hidden}
 .card::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:linear-gradient(148deg,#fffffff2,#ffffff4d 24%,#ffffff26 55%,#ffffffa6);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
-.card img{position:absolute;left:50%;top:0;height:74%;width:auto;max-width:none;translate:-50% 0;-webkit-mask:linear-gradient(#000 82%,#0000);mask:linear-gradient(#000 82%,#0000)}
-.card span{position:absolute;inset:auto 11px 11px;padding:15px 19px 14px;line-height:1.3;border-radius:23px;--g:40,10,0;--a:.40}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card span{position:absolute;inset:auto 11px 11px;padding:15px 19px 14px;line-height:1.3;border-radius:23px;--g:34,14,5;--a:.34}
 .card b{display:block;font:400 clamp(24px,1.95vw,31px)/1.08 Shrikhand,Georgia,serif}
 .card i{font-style:normal;font-weight:650}
 .card u{display:block;text-decoration:none;margin-top:7px;font-weight:700;color:var(--yellow)}
 .card:hover u{text-decoration:underline;text-underline-offset:4px}
-@media(max-aspect-ratio:1/1){.card{--w:min(74vw,380px)}}
+@media(max-aspect-ratio:1/1){.card{--w:min(80vw,440px,calc((100svh - 236px)*.8))}}
 </style>
-<section class="scene" id="s-recipes" data-scene="Recipes" data-at=".42" style="--h:380vh"><div class="pin">
-  <div class="say glass amber" data-r="-.2 .06 .26 .36"><h2>Now cook with it</h2><p>Four dishes from Saurashtra that are made for groundnut oil.</p></div>
+<section class="scene" id="s-recipes" data-scene="Recipes" data-at=".17" style="--h:620vh"><div class="pin">
+  <img class="still" src="scene-cook.webp" alt="" loading="lazy">
+  <div class="say glass amber" data-r="-.2 .05 .48 .55"><h2>Now cook with it</h2><p>Bhajiya first, then four dishes from Saurashtra, all made for groundnut oil.</p><div class="chips" data-on=".04 .15 .37"><span>Dip in besan</span><span>Deep fry</span><span>Lift out</span></div></div>
   <div class="deck" id="deck"></div>
 </div></section>
 
@@ -324,14 +325,14 @@ main{position:relative}
 dialog{border:0;padding:0;width:min(960px,calc(100vw - 24px));max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow:auto}
 dialog.glass{position:fixed;--a:.74;box-shadow:0 40px 100px #0009,inset 0 0 0 1.3px #ffffffd9}dialog.glass::after{display:none}
 dialog::backdrop{background:#2a0c0080;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
-.dish{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);padding:14px}.dish>img{width:100%;height:100%;object-fit:cover;border-radius:20px}
+.dish{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);padding:14px}.dish>img{width:100%;height:100%;object-fit:cover;object-position:50% 3%;border-radius:20px}
 .dish>div{padding:clamp(20px,3vw,36px)}.dish h2{font-size:clamp(31px,3.4vw,48px);color:#7a2f00;padding-right:46px}.dish .gu{font-weight:700;font-size:21px;margin-top:4px}
 .dish .meta{display:flex;flex-wrap:wrap;gap:7px;margin:13px 0 18px;font-weight:700;font-size:17px}.dish .meta span{background:#ffffff8c;box-shadow:inset 0 0 0 1.2px #fff;padding:6px 14px 3px;border-radius:99px}.dish .meta :last-child{background:var(--yellow)}
 .dish ul{columns:2;column-gap:26px;margin:6px 0 18px;padding:0;list-style:none;font-size:17px}.dish ul li{break-inside:avoid;padding:5px 0 2px;border-bottom:1px solid #7a4a1540;line-height:1.35}
 .dish ol{margin:6px 0 0;padding-left:1.3em}.dish li{padding:3px 0}.dish li::marker{font-weight:800;color:var(--blue)}
 .x{position:sticky;float:right;top:12px;margin:12px 12px -58px 0;z-index:2;width:46px;height:46px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:26px;line-height:1;cursor:pointer}
 dialog.lab{width:min(780px,calc(100vw - 20px))}.lab .wrap{width:100%;padding:12px}.lab.in .wrap{width:260%}.lab .x{float:none;display:block;left:calc(100% - 66px);margin:8px 0 -54px}.lab .zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:20px;overflow:hidden}.lab .zoom img{width:100%}.lab.in .zoom{cursor:zoom-out}
-@media(max-width:740px){.dish{grid-template-columns:1fr;padding:10px}.dish>img{aspect-ratio:1.7}.dish>div{padding:18px 12px 12px}.dish ul{columns:1}}
+@media(max-width:740px){.dish{grid-template-columns:1fr;padding:10px}.dish>img{aspect-ratio:1.28}.dish>div{padding:18px 12px 12px}.dish ul{columns:1}}
 /* no 3D on this device: pictures take its place */
 .flat #gl,.flat .gauge,.flat .hint,.flat .cue{display:none}
 .flat .scene{height:auto}.flat .pin{position:relative;height:auto;min-height:92vh;gap:26px;align-content:center;background:radial-gradient(circle at 60% 40%,#1b8fe8,#00305f 80%)}

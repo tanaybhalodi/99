@@ -30,7 +30,8 @@ Then open http://localhost:8000
 | `site.js` | Packs, recipes, the enquiry list and the WhatsApp message |
 | `kit.js` | The 3D tools: light, metal, plastic, glass and oil |
 | `story.js` | The mill scenes, from the farm to the filling line |
-| `world.js` | The opening scene, packs, recipes and the camera's path |
+| `cook.js` | The bhajiya: batter, frying and the jharo |
+| `world.js` | The opening scene, the packs and the camera's path |
 | `models.json`, `digits.json` | The shapes of the packs and of the big 99 |
 | `t-*.webp` | The labels on the 3D packs |
 | `scene-*.webp` and the pack pictures | Still pictures for devices without 3D |
