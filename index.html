@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Double Nine 99 — Groundnut Oil</title>
+<meta name="description" content="Double Nine 99 is a double-filtered groundnut oil from Umiya Oil Mill in Amreli, Gujarat. See how it is made, choose a pack and send your list on WhatsApp.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preload" as="font" type="font/woff2" href="shrikhand-gujarati.woff2" crossorigin>
+<style>
+@font-face{font-family:Shrikhand;src:url(shrikhand-latin.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Shrikhand;src:url(shrikhand-gujarati.woff2) format("woff2");font-display:swap;unicode-range:U+A80-AFF,U+200C-200D,U+25CC}
+@font-face{font-family:Anek;src:url(anek-latin.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap}
+@font-face{font-family:Anek;src:url(anek-gujarati.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap;unicode-range:U+A80-AFF,U+200C-200D,U+25CC}
+:root{color-scheme:light;--blue:#0061a6;--deep:#002a4d;--yellow:#ffe500;--orange:#f9a21a;--ink:#2b1a08;--wa:#0f7d43;--pad:clamp(20px,4.6vw,78px);--bar:92px}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;background:#00305f}
+body{margin:0;color:#fff;font:450 19px/1.5 Anek,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2{margin:0;font:400 clamp(38px,4.5vw,74px)/1.04 Shrikhand,Georgia,serif;text-wrap:balance}
+h3{margin:0;font-weight:750;font-size:22px;line-height:1.2}
+p{margin:0;text-wrap:pretty}img{display:block;max-width:100%;height:auto}a{color:inherit}button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:8px}
+#gl{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;display:block;touch-action:pan-y}
+main{position:relative}
+
+/* ===== frosted glass: one recipe for every panel. Light comes from the top left, like the light on the tins.
+   dark glass carries white text; .l is light glass for dark text over the bright scenes ===== */
+.glass{--g:5,36,70;--a:.36;position:relative;border-radius:30px;color:#fff;
+  background:url(frost.webp),linear-gradient(156deg,#ffffff3d 0%,#ffffff14 24%,#ffffff03 56%,#ffffff1c 100%),rgba(var(--g),var(--a));
+  -webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);
+  box-shadow:0 36px 80px -30px #00122ba6,0 4px 16px #00122b1f,inset 0 1px 1px #ffffff66,inset 0 -1px 1px #ffffff1f}
+.glass::after{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;padding:1.3px;pointer-events:none;
+  background:linear-gradient(148deg,#ffffffe0,#ffffff45 20%,#ffffff1a 50%,#ffffff2b 74%,#ffffff9c);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.glass.l,html.light .head{--g:255,252,240;--a:.52;color:var(--ink);
+  background:url(frost.webp),linear-gradient(156deg,#ffffffa6 0%,#ffffff38 30%,#ffffff14 60%,#ffffff57 100%),rgba(var(--g),var(--a));
+  box-shadow:0 36px 80px -30px #6b34008c,0 4px 16px #6b34001a,inset 0 1px 1px #ffffffd9,inset 0 -1px 1px #ffffff80}
+.amber{--g:58,17,2;--a:.44}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{--a:.82}.glass.l{--a:.93}}
+@media(prefers-reduced-transparency:reduce){.glass{--a:.9;-webkit-backdrop-filter:none;backdrop-filter:none}.glass.l{--a:.96}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:14px 26px 10px;border:0;border-radius:99px;font-weight:700;font-size:18px;line-height:1.1;text-decoration:none;cursor:pointer;background:none}
+.btn svg{width:20px;height:20px;flex:none;margin-top:-4px}
+.y{background:linear-gradient(#fff27a,#ffe500 46%,#ffd400);color:var(--ink);box-shadow:0 12px 26px -12px #7a5200b3,inset 0 1px 0 #fffbd0,inset 0 -1px 0 #e0ae00}.y:hover{background:#fff}
+.o{color:inherit;background:linear-gradient(#ffffff3d,#ffffff1a);box-shadow:inset 0 0 0 1.4px #ffffff85,inset 0 1px 0 #ffffffb3}.o:hover{background:#fff;color:var(--blue)}
+.g{background:linear-gradient(#17a25a,#0f7d43 60%);color:#fff;box-shadow:0 12px 26px -12px #003d1cb3,inset 0 1px 0 #7be0a8}.g:hover{background:#0a6434}
+.act{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:24px}
+.more{font-weight:700;text-underline-offset:5px;text-decoration-thickness:2px}
+.plain{background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:#fff;color:#000;padding:10px 14px}
+
+/* a scene is a tall stretch of scroll with its glass panel pinned over the 3D */
+.scene{position:relative;height:var(--h)}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:clip;display:grid;padding:calc(var(--bar) + 12px) var(--pad) clamp(26px,5.6vh,56px)}
+.pin>*{grid-area:1/1}
+.say{align-self:center;justify-self:start;width:min(41vw,660px);padding:clamp(24px,2.5vw,42px) clamp(24px,2.7vw,46px)}
+.say p{font-size:clamp(18px,1.4vw,21.5px);line-height:1.48;margin-top:14px}
+.end{justify-self:end}.tight{margin-right:-.17em}
+.still{display:none}
+[data-r]{will-change:transform,opacity}
+@media(max-aspect-ratio:1/1){
+  .pin{padding:calc(var(--bar) + 8px) 14px 30px}
+  .say,.end{align-self:end;justify-self:center;width:min(100%,680px)}.say p{margin-top:10px}.act{margin-top:18px}
+  h1,h2{font-size:clamp(33px,7.6vw,64px)}
+}
+@media(max-width:640px){
+  :root{--bar:80px}body{font-size:18px}.pin{padding-inline:12px;padding-bottom:92px}
+  .glass{border-radius:26px}.say{padding:19px 20px 18px}.say p{font-size:17px;line-height:1.42;margin-top:8px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<!-- ===== first screen while the 3D loads ===== -->
+<style>
+#load{position:fixed;inset:0;z-index:60;background:radial-gradient(circle at 28% 22%,#58c3ff 0,#0000 38%),radial-gradient(circle at 78% 80%,#ffb21c 0,#0000 34%),radial-gradient(circle at 50% 46%,#1b8fe8,#00305f 72%);display:grid;place-content:center;text-align:center;transition:opacity .9s .15s,visibility 0s 1.1s}
+#load.go{opacity:0;visibility:hidden}
+#load .glass{display:grid;justify-items:center;gap:18px;padding:34px 44px 28px;width:min(330px,84vw)}
+.pour{position:relative;width:138px;height:158px}
+.pour img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.pour img:first-child{filter:grayscale(1) brightness(.35);opacity:.4}
+.pour img:last-child{clip-path:inset(calc(100% - var(--load,0)*100%) 0 0 0);transition:clip-path .35s}
+#load b{font:400 28px/1.1 Shrikhand,Georgia,serif;color:var(--yellow)}
+</style>
+<div id="load" role="status"><div class="glass"><div class="pour"><img src="mark-light.webp" width="556" height="640" alt=""><img src="mark-light.webp" width="556" height="640" alt=""></div><b lang="gu">શુદ્ધ <span class="tight">સિં</span>ગતેલ</b><span>Pouring the oil <span id="pct">0</span>%</span></div></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.5A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.2 14.8l-.3-.2-2.8.9.9-2.7-.2-.3A8 8 0 0 1 12 4zM8.9 7.6c-.2 0-.5 0-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.2 5 4.4 2.4 1 2.9.8 3.4.7.6 0 1.7-.6 1.9-1.3.2-.6.2-1.2.2-1.3-.1-.2-.3-.2-.6-.4l-1.9-.9c-.3-.1-.5-.1-.7.1l-.8 1c-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5.3-.5v-.5l-.8-2c-.3-.6-.5-.6-.7-.6z"/></symbol></svg>
+
+<!-- ===== header and the oil gauge ===== -->
+<style>
+.head{position:fixed;inset:12px 0 auto;margin-inline:auto;width:min(1380px,calc(100vw - 2*clamp(10px,2vw,30px)));height:66px;z-index:20;padding:0 11px 0 16px;border-radius:24px;display:flex;align-items:center;justify-content:flex-end;gap:clamp(10px,1.6vw,26px);--a:.30;transition:color .35s}
+/* the logo sits in the bar itself: the gold 99, and the two lines of the name in white on dark glass, black on light */
+.head .list{white-space:nowrap;flex:none}
+.logo{--h:50px;position:relative;z-index:4;margin-right:auto;flex:none;display:flex;align-items:center;gap:calc(var(--h)*.22);text-decoration:none;color:#fff;transition:color .35s}
+.logo img{height:var(--h);width:auto}.logo svg{height:calc(var(--h)*.72);width:auto;fill:currentColor;overflow:visible}
+.logo .nine{fill:#5cc6ff;transition:fill .35s}html.light .logo{color:#231f1c}html.light .logo .nine{fill:#007fc8}
+.head nav{display:flex;gap:4px}
+.head nav a{font-weight:650;text-decoration:none;padding:11px 17px 7px;border-radius:99px;line-height:1.2}
+.head nav a:hover{background:#ffffff26}.head nav a[aria-current]{background:#ffffff30;box-shadow:inset 0 0 0 1.3px #ffffff80,inset 0 1px 0 #ffffffb3}
+.list{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;border-radius:99px;padding:12px 20px 8px;min-height:46px;line-height:1.3}
+.list b{background:var(--ink);color:#fff;border-radius:99px;min-width:26px;height:26px;display:grid;place-items:center;font-size:15px;line-height:1;padding:3px 7px 0;margin-top:-4px}.list b:empty{display:none}
+.gauge{position:fixed;right:clamp(8px,1.4vw,22px);top:50%;transform:translateY(-50%);z-index:19;height:min(54vh,430px);width:26px;transition:opacity .3s}.gauge.off{opacity:0;pointer-events:none}
+.gauge::before,.gauge::after{content:"";position:absolute;left:7px;width:12px;border-radius:9px}
+.gauge::before{inset-block:-5px;background:#ffffff26;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1.2px #ffffff8c,inset 3px 0 3px #ffffff59,0 8px 20px #00122b33}
+.gauge::after{top:-3px;left:9px;width:8px;height:calc(var(--t,0)*100% + 4px);min-height:12px;background:linear-gradient(90deg,#ffe27a,#ffb400 45%,#e07f00)}
+.gauge a{position:absolute;z-index:1;left:0;width:26px;height:26px;margin-top:-13px;border-radius:50%;display:block;text-decoration:none}
+.gauge a::before{content:"";position:absolute;inset:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px #00254a59}
+.gauge a span{position:absolute;right:32px;top:-1px;white-space:nowrap;font-weight:650;font-size:16px;padding:5px 12px 2px;border-radius:99px;background:var(--ink);color:#fff;opacity:0;pointer-events:none;transition:opacity .15s}
+.gauge a:hover span,.gauge a:focus-visible span{opacity:1}
+@media(max-width:980px){.head nav{display:none}}
+@media(max-width:640px){.gauge{display:none}.head{inset:9px 0 auto;width:calc(100vw - 20px);height:58px;border-radius:20px;padding-right:7px}.logo{--h:44px}.list{min-height:44px;padding:11px 18px 7px;font-size:17px}}
+@media(max-width:370px){.head{padding-left:12px}.logo{--h:39px}}@media(max-width:340px){.logo{--h:34px}.list{padding-inline:14px;font-size:15.5px}}
+</style>
+<a class="skip" href="#enquiry">Skip to the enquiry list</a>
+<header class="head glass">
+  <a class="logo" href="#home" aria-label="Double Nine 99 Groundnut Oil, back to the top"><img src="mark-99.webp" width="307" height="300" alt=""><svg viewBox="0 0 400 136.0" aria-hidden="true"><path d="M63.9 67.6C56 67.6 48.1 64 45.6 56C44.4 52 44.6 44.8 44.6 40.5C44.6 34.8 44.7 29.2 44.7 23.5C44.7 19.8 44.7 14.6 45.8 11.1C48.4 3 56.5 0 64.3 0C72.5 0 80.4 3.7 82.6 12.2C83.6 16.2 83.4 22.5 83.4 26.7C83.4 32.2 83.4 37.7 83.4 43.2C83.4 46.8 83.5 51.6 82.7 55.1C80.6 64 72.3 67.6 63.9 67.6ZM0 66.2V1.4C8 1.4 27.8 .2 33.8 4.7C35.8 6.2 37.5 8.6 38.1 11C39.6 16.7 38.8 28.2 38.8 34.5C38.8 41.1 39.6 52.5 38.1 58.5C37.6 60.4 36.5 62.2 34.9 63.4C33.7 64.4 31.8 65.2 30.2 65.5C26.3 66.4 21.4 66.2 17.4 66.2C11.6 66.2 5.8 66.2 0 66.2ZM89.5 1.4H106.3C106.3 13.6 106.3 25.9 106.3 38.1C106.3 41.9 105.7 51.8 106.6 54.9C106.9 55.8 107.3 56.4 108.3 56.6C109.1 56.7 110.1 56.3 110.5 55.6C111.8 53.3 111.1 7.8 111.1 1.4H127.8C127.8 13 127.8 24.6 127.8 36.1C127.8 41.6 128.4 51.2 127.1 56.2C125.6 61.9 120.7 65.6 115.2 67C106.6 69.1 93.9 66.4 90.5 57.1C88.7 52.1 89.5 39.7 89.5 33.9C89.5 23.1 89.5 12.2 89.5 1.4ZM134.4 66.2V1.4C142.1 1.4 156.8 .4 163.7 2.7C166.3 3.6 168.5 5.6 169.9 7.9C172.2 11.6 172.2 16.8 172.2 21C172.2 27.8 169.8 29.1 163.9 31.2C166.3 32 169.1 32.8 170.8 34.8C171.9 36 172.7 37.9 173 39.5C174 43.8 173.9 56.7 172 60.7C171.2 62.4 170 63.7 168.3 64.5C163.2 67.2 141.3 66.2 134.4 66.2ZM179.5 66.2V1.4H196.3V53.2H206.4V66.2ZM239.7 66.2H210.6V1.4H238.5V14.4H227.4V26.6H237.8V39H227.4V53.2H239.7ZM66.7 19C66.7 16.6 67.3 10.9 63.9 10.9C61 10.9 61.5 17 61.5 18.9C61.5 26.7 61.5 34.6 61.5 42.4C61.5 45.7 61.1 51.6 61.7 54.5C62 55.7 62.6 56.6 64 56.6C65 56.6 65.8 56.1 66.1 55.1C67.1 52.5 66.7 44.1 66.7 41C66.7 33.6 66.7 26.3 66.7 19ZM16.7 12.3V55.4C18.2 55.1 20.4 55 21.2 53.4C22.1 51.8 22.4 18.4 21.8 15.2C21.7 14.8 21.5 14.2 21.2 13.8C20.3 12.5 18.2 12.5 16.7 12.3ZM151.1 12.3V26.9C152.3 26.8 154.4 26.9 155.4 26.2C157.2 24.9 157.2 14.7 155.2 13.2C154.4 12.5 152.2 12.4 151.1 12.3ZM151.1 36.9V55.3C152.3 55.1 154.8 54.9 155.6 54C157 52.6 157.1 39.5 155.8 38.1C154.9 37.1 152.4 37.1 151.1 36.9Z"/><path class="nine" d="M281.6 66.2L273.1 38.9L272.9 66.2H258.9V1.4H273L282.3 30.4V1.4H296.4V66.2ZM319.9 66.2H303.2V1.4H319.9ZM349.4 66.2L340.8 38.8L340.6 66.2H326.7V1.4H340.7L349.7 28.7L350.1 1.4H364.2V66.2ZM400 66.2H370.9V1.4H398.9V14.4H387.7V26.6H398.1V38.9H387.7V53.2H400Z"/><path d="M84.1 135.9C69.8 135.9 69.5 124.1 69.5 112.9C69.5 101.6 69.2 88.5 84.2 88.5C98.4 88.5 98.6 101.1 98.6 112C98.6 123.1 98.6 135.9 84.1 135.9ZM339.5 135.9C324.8 135.9 324.8 123.7 324.8 112.3C324.8 101.5 324.8 88.5 339.1 88.5C353.8 88.5 353.9 100.8 353.9 112.1C353.9 123.1 353.9 135.9 339.5 135.9ZM28.8 103.9H21.1C21 100.4 20.7 96.2 16.5 95.3C15.3 95.1 13.8 95.1 12.7 95.5C11.5 96 10.5 97.1 10.1 98.2C8.2 102.4 8.2 123 10.6 126.8C12 129 14.9 129.4 17.2 128.5C21.1 126.9 20.9 120.9 20.9 117.4H15.1V110.2H28.8V134.8H23.2L22.7 130.3C21.7 131.8 20.9 133.2 19.4 134.3C15.8 136.8 8.9 136.3 5.5 133.6C-1 128.5-.7 106.2 1.1 98.6C1.6 96.4 2.6 94.1 4.1 92.4C9 87 22.2 87.1 26.5 93.3C28.7 96.4 28.8 100.2 28.8 103.9ZM65.9 134.8H56.2C55.9 132.4 55.6 130.2 55.6 127.8C55.6 125.3 55.8 120.6 55 118.3C54.7 117.4 54.2 116.7 53.4 116.2C51.3 114.8 46.7 115 44.2 115V134.8H36.1V89.6C40.1 89.6 44 89.6 48 89.6C57.9 89.6 63.8 90.3 63.8 101.9C63.8 106.9 62.6 109.1 58.3 111.4C59.2 112 60.2 112.6 61 113.4C65.2 117.8 62.9 126.2 64.4 131.7C64.6 132.6 65.4 133.9 65.9 134.8ZM105.4 89.6H113.7C113.7 96.7 113.7 103.9 113.7 111C113.7 114.8 113.4 119.1 113.8 122.8C113.9 124.1 114.1 125.8 114.8 126.9C116 128.9 118.1 129 120.1 129C122.2 129 123.9 127.8 124.5 125.8C125.6 122.5 125.1 115.3 125.1 111.5C125.1 104.2 125.1 96.9 125.1 89.6H133.3C133.3 97.4 133.3 105.2 133.3 112.9C133.3 117.2 133.8 124.3 132.7 128.2C131.4 132.5 127.7 134.6 123.6 135.5C118.9 136.5 110.6 135.9 107.7 131.6C106.5 129.7 105.9 127.2 105.5 125C105 121.4 105.4 116.5 105.4 112.8C105.4 105.1 105.4 97.3 105.4 89.6ZM160.2 134.8L148.6 103.5V134.8H140.9V89.6H149.4L161 120.9V89.6H168.8V134.8ZM176.3 134.8V89.6C182 89.6 194.9 88.6 199.2 91.7C201.2 93.2 202.9 95.8 203.5 98.2C205.3 104.3 205 120.7 203 126.7C202.3 129.1 200.8 131.7 198.6 133.1C194.6 135.6 181.4 134.8 176.3 134.8ZM230.6 134.8L219 103.4V134.8H211.2V89.6H219.8L231.4 121V89.6H239.2V134.8ZM246.7 89.6H255C255 96.7 255 103.9 255 111C255 114.5 254.8 118.6 255.1 122C255.2 123.6 255.5 126.1 256.4 127.3C257.6 128.9 259.7 129 261.5 129C263.4 129 265.3 127.7 265.9 125.9C267 122.4 266.5 115.4 266.5 111.5C266.5 104.2 266.5 96.9 266.5 89.6H274.7C274.7 97.4 274.7 105.1 274.7 112.9C274.7 117.2 275.2 124.2 274 128.2C273.2 130.8 271.4 132.8 269.1 134.1C265.4 136.1 262.3 135.8 258.3 135.8C254.8 135.8 250.8 134.3 248.8 131.2C247.8 129.6 247.2 127.2 246.9 125.3C246.3 121.6 246.7 116.5 246.7 112.6C246.7 104.9 246.7 97.3 246.7 89.6ZM296.9 134.8H288.5V97.1H278.9V89.6H306.6V97.1H296.9ZM369 134.8H360.6V89.6H369ZM400 134.8H376.6V89.6H384.9V127.2H400ZM90.1 112.4C90.1 109.1 90.2 100.3 88.6 97.7C87.6 96 85.9 95.1 84 95.1C82.7 95.1 81.1 95.7 80.2 96.7C77.8 99.3 78.1 109.7 78.1 113.4C78.1 116.7 78 125.4 80.4 127.8C81.4 128.8 82.7 129.1 84.1 129.1C86 129.1 87.6 128.5 88.6 126.8C90.1 124.2 90.1 115.6 90.1 112.4ZM345.4 112.5C345.4 108.9 345.4 99.1 343.1 96.6C342.1 95.6 340.6 95.1 339.2 95.1C337.7 95.1 336 95.9 335.2 97C333.2 99.7 333.3 108.9 333.3 112.4C333.3 115.9 333.2 125.4 335.6 127.8C336.6 128.8 338 129.1 339.4 129.1C340.7 129.1 342 128.8 343 127.9C345.4 125.6 345.4 116 345.4 112.5ZM44.2 95.9V108.8C46.6 108.8 50.3 109.1 52.5 108.2C56.2 106.8 56.5 98.9 53.4 96.9C51.3 95.5 46.7 95.9 44.2 95.9ZM184.5 96.2V128.2C186.6 128.2 191.4 128.5 193.1 127.2C197.2 124.2 197.2 100.7 193.3 97.4C191.5 95.8 186.8 96.2 184.5 96.2Z"/></svg></a>
+  <nav aria-label="Main"><a href="#farm">Our story</a><a href="#packs">Packs</a><a href="#quality">Quality</a><a href="#recipes">Recipes</a><a href="#questions">Questions</a></nav>
+  <a class="list y" href="#enquiry">Enquiry list <b data-count></b></a>
+</header>
+<nav class="gauge" id="gauge" aria-label="Scenes"></nav>
+
+<main>
+<!-- home -->
+<style>
+.hero{align-self:end;display:grid;grid-template-columns:auto minmax(0,min(470px,36vw));justify-content:space-between;align-items:end;gap:20px 50px}
+.hero h1{font-size:clamp(58px,7.2vw,126px);color:var(--yellow);line-height:1.16;white-space:nowrap;text-shadow:0 6px 34px #00284d99}
+.hero .glass{padding:24px 28px 26px}.hero p{font-size:clamp(18px,1.4vw,21px)}
+.hero .act{margin-top:17px;gap:12px}
+.cue{position:absolute;left:50%;bottom:16px;translate:-50% 0;display:flex;align-items:center;gap:12px;font-weight:650;font-size:16px;text-decoration:none;border-radius:99px;padding:10px 20px 7px}
+.cue::before{content:"";order:2;width:11px;height:11px;margin-top:-6px;background:var(--yellow);border-radius:0 50% 50% 50%;rotate:45deg;animation:drip 1.7s infinite cubic-bezier(.5,0,.8,.4)}
+@keyframes drip{0%{transform:none;opacity:0}25%{opacity:1}100%{transform:translate(14px,14px);opacity:0}}
+@media(max-height:760px),(max-width:1180px){.cue{display:none}}
+@media(max-aspect-ratio:1/1){.hero{grid-template-columns:1fr;justify-items:center;text-align:center;gap:10px}.hero h1{font-size:clamp(54px,14.2vw,116px)}.hero .glass{width:min(100%,600px)}.hero .act{justify-content:center}.cue{display:none}}
+@media(max-width:640px){.hero .act{display:none}.hero .glass{padding:14px 20px 12px}.hero p{font-size:17.5px;line-height:1.4}}
+</style>
+<section class="scene" id="s-home" data-scene="Home" style="--h:175vh"><div class="pin">
+  <img class="still" src="family.webp" alt="" loading="lazy">
+  <div class="hero"><h1 lang="gu" data-r="-1 -1 .22 .55">શુદ્ધ <span class="tight">સિં</span>ગતેલ</h1><div class="glass" data-r="-1 -1 .22 .55"><p>Double Nine 99 groundnut oil, made by Umiya Oil Mill in Amreli and filtered twice.</p><div class="act"><a class="btn y" href="#packs">See the packs</a><a class="btn o" data-wa="Hello Umiya Oil Mill, I want to know more about Double Nine 99 groundnut oil." href="https://wa.me/919825235366" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Ask on WhatsApp</a></div></div></div>
+  <a class="cue glass" href="#farm" data-r="-1 -1 .05 .2">Scroll to follow the oil</a>
+</div></section>
+
+<!-- from farm to bottle: six steps, one glass panel each -->
+<style>
+.steps{display:flex;align-items:center;gap:6px;margin:0 0 clamp(12px,1.3vw,20px)}
+.steps a{flex:1;height:26px;display:grid;align-items:center;text-decoration:none}
+.steps i{display:block;height:6px;border-radius:9px;background:#ffffff40;box-shadow:inset 0 0 0 1px #ffffff4d;overflow:hidden}
+.steps i::before{content:"";display:block;height:100%;width:calc(var(--p,0)*100%);border-radius:9px;background:linear-gradient(90deg,#ffb400,#ffe500)}
+.steps a:hover i{background:#ffffff73}
+.steps span{flex:none;font-weight:700;font-size:16px;line-height:1;margin:4px 0 0 8px}
+.l .steps i{background:#7a4a1533;box-shadow:inset 0 0 0 1px #7a4a1540}.l .steps i::before{background:linear-gradient(90deg,#e87400,#ffab00)}
+.nb{white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips span{font-weight:700;font-size:17px;line-height:1;padding:11px 17px 7px;border-radius:99px;background:#ffffff1a;box-shadow:inset 0 0 0 1.2px #ffffff4d;transition:background .3s,color .3s,box-shadow .3s}
+.chips .on{background:linear-gradient(#fff27a,#ffe500 46%,#ffd400);color:var(--ink);box-shadow:0 6px 16px -6px #00122b99,inset 0 1px 0 #fffbd0}
+.say.l h2{color:#7a2f00}#s-fill .l h2{color:#00518d}#s-fill .l{--g:240,250,255}
+@media(max-width:640px){.steps{margin-bottom:9px;gap:5px}.steps a{height:22px}.steps i{height:5px}.steps span{font-size:15px}.chips{margin-top:11px;gap:7px}.chips span{font-size:15.5px;padding:9px 14px 5px}}
+@media(max-height:500px) and (min-aspect-ratio:1/1){.steps{margin-bottom:5px}.steps a{height:16px}.steps span{font-size:13.5px}.chips{margin-top:7px}.chips span{font-size:13.5px;padding:7px 12px 3px}}
+</style>
+<section class="scene sun" id="s-farm" data-scene="The farm" data-at=".2" style="--h:270vh"><div class="pin">
+  <img class="still" src="scene-farm.webp" alt="" loading="lazy">
+  <div class="say glass l" data-r="-.12 .08 .44 .54"><nav class="steps" data-step="farm"></nav><h2>From Farm to Bottle</h2><p>Our journey begins in the sun-drenched fields of Gujarat, where farmers harvest plump, <span class="nb">high-oil</span> groundnuts at peak ripeness.</p></div>
+  <div class="say glass l" data-r=".56 .67 2 2"><nav class="steps" data-step="farm"></nav><h2>Dried in the sun</h2><p>Once sun-dried, the finest pods arrive at our mill to begin a careful, <span class="nb">quality-first</span> transformation.</p></div>
+</div></section>
+
+<section class="scene hot" id="s-sort" data-scene="Cleaning and sorting" data-at=".3" style="--h:330vh"><div class="pin">
+  <img class="still" src="scene-sort.webp" alt="" loading="lazy">
+  <div class="say end glass" data-r="-.10 .08 2 2"><nav class="steps" data-step="sort"></nav><h2>Cleaning &amp; Sorting</h2><p>Every pod is thoroughly cleaned, shelled, and scanned by optical sorters to ensure only pure, healthy kernels move forward.</p><div class="chips" data-on="0 .22 .62"><span>Cleaned</span><span>Shelled</span><span>Scanned</span></div></div>
+</div></section>
+
+<section class="scene hot" id="s-roast" data-scene="Roasting" data-at=".4" style="--h:220vh"><div class="pin">
+  <img class="still" src="scene-roast.webp" alt="" loading="lazy">
+  <div class="say glass amber" data-r="-.10 .10 2 2"><nav class="steps" data-step="roast"></nav><h2>Gentle Roasting</h2><p>The selected kernels are lightly warmed to unlock their rich, natural aroma and prepare them for pressing.</p></div>
+</div></section>
+
+<section class="scene" id="s-press" data-scene="Pressing" data-at=".4" style="--h:240vh"><div class="pin">
+  <img class="still" src="scene-press.webp" alt="" loading="lazy">
+  <div class="say end glass" data-r="-.10 .10 2 2"><nav class="steps" data-step="press"></nav><h2>Pure Extraction</h2><p>Using precision mechanical presses, we extract the golden oil without harsh chemicals. The nutrient-rich groundnut cake left behind goes back to local farms as cattle feed.</p></div>
+</div></section>
+
+<section class="scene sun" id="s-filter" data-scene="Filtration" data-at=".24" style="--h:290vh"><div class="pin">
+  <img class="still" src="glasses.webp" alt="" loading="lazy">
+  <div class="say glass amber" data-r="-.06 .12 .44 .54"><nav class="steps" data-step="filter"></nav><h2>Crystal-Clear Filtration</h2><p>The raw oil passes through multi-stage fine filtration. The first cloth catches the bits of groundnut.</p></div>
+  <div class="say end glass l" data-r=".60 .72 2 2"><nav class="steps" data-step="filter"></nav><h2>Filtered twice</h2><p>It comes out pure and golden, with its authentic flavour and natural nutrients preserved.</p></div>
+</div></section>
+
+<section class="scene" id="s-fill" data-scene="Filling" data-at=".34" style="--h:310vh"><div class="pin">
+  <img class="still" src="scene-fill.webp" alt="" loading="lazy">
+  <div class="say glass l" data-r="-.10 .10 2 2"><nav class="steps" data-step="fill"></nav><h2>Sealed Fresh</h2><p>In food-grade containers, every drop brings the honest, aromatic taste of <span class="nb">farm-fresh</span> groundnuts straight to your kitchen.</p></div>
+</div></section>
+
+<!-- packs -->
+<style>
+.packs{align-self:center;justify-self:start;width:min(39vw,520px);padding:clamp(18px,1.7vw,26px) clamp(22px,2.2vw,36px) clamp(24px,2.3vw,34px)}
+.picks{display:flex;justify-content:space-between;gap:3px;padding:5px;background:#00234a52;box-shadow:inset 0 1px 3px #00122b59,inset 0 0 0 1px #ffffff1f;border-radius:99px;margin-inline:calc(clamp(22px,2.2vw,36px)*-.45);overflow-x:auto;scrollbar-width:none}
+.picks a{flex:1 0 auto;text-align:center;text-decoration:none;font-weight:650;font-size:16.5px;line-height:1.1;padding:12px 12px 8px;border-radius:99px;white-space:nowrap}
+.picks a:hover{background:#ffffff2b}.picks a[aria-current]{background:linear-gradient(#fff27a,#ffe500 46%,#ffd400);color:var(--ink);box-shadow:0 5px 14px -5px #00122b99,inset 0 1px 0 #fffbd0}
+#info{margin-top:clamp(18px,2vw,30px)}
+#info h3{font:400 clamp(42px,4.9vw,78px)/1 Shrikhand,Georgia,serif}
+#info .size{font-weight:700;font-size:22px;color:var(--yellow);margin-top:12px;display:flex;flex-wrap:wrap;gap:0 16px;align-items:baseline}#info .size .more{color:#fff;font-size:.88em}
+#info p{font-size:clamp(18px,1.35vw,20.5px);margin-top:10px}
+#info>*{animation:rise .5s both cubic-bezier(.2,.8,.3,1)}#info>:nth-child(2){animation-delay:.05s}#info>:nth-child(3){animation-delay:.1s}#info>:nth-child(4){animation-delay:.15s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+.step{display:inline-grid;grid-template-columns:50px minmax(44px,auto) 50px;align-items:center;border-radius:99px;overflow:hidden;background:#fffffff2;color:var(--ink);box-shadow:0 0 0 2px var(--ink) inset}
+.step button{border:0;background:var(--ink);color:#fff;height:50px;font-size:25px;line-height:1;cursor:pointer;padding:0}.step button:hover{background:var(--blue)}
+.step output{text-align:center;font-weight:750;font-size:20px;padding:4px 6px 0}
+.hint{align-self:end;justify-self:end;margin-right:26px;font-size:16px;font-weight:650;line-height:1;border-radius:99px;padding:15px 20px 11px;--a:.5}
+@media(max-aspect-ratio:1/1){.packs{align-self:end;justify-self:center;width:min(100%,680px)}#info .size{margin-top:6px}#info .act{margin-top:14px}.hint{display:none}}
+@media(max-width:640px){.packs{padding:11px 20px 17px}.picks{margin-inline:-10px}.picks a{font-size:15.5px;padding:11px 9px 7px}#info{margin-top:15px}#info h3{font-size:37px}#info .size{font-size:18.5px;margin-top:4px}#info p{font-size:16.5px;line-height:1.38;margin-top:5px;min-height:4.14em}#info .act{gap:10px 18px;margin-top:11px}#info .act,#info .btn{font-size:16.5px}#info .btn{padding-inline:20px;min-height:46px}.packs .step button{height:46px}}
+</style>
+<section class="scene" id="s-packs" data-scene="Packs" data-at=".1" style="--h:480vh"><div class="pin">
+  <h2 class="sr">Our five packs</h2><img class="still" id="packstill" src="tin.webp" alt="">
+  <div class="packs glass"><nav class="picks" id="picks" aria-label="Packs"></nav><div id="info" aria-live="polite"></div></div>
+  <span class="hint glass" data-r=".02 .06 .9 .98">Drag to turn the pack</span>
+</div></section>
+
+<!-- quality -->
+<style>
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 0}
+.facts div{background:#ffffff1a;box-shadow:inset 0 0 0 1.2px #ffffff33,inset 0 1px 0 #ffffff59;border-radius:17px;padding:12px 16px 9px}.facts dt{line-height:1.25;font-size:.93em}.facts dd{margin:0;font-weight:750;font-size:25px;line-height:1.2;color:var(--yellow)}
+.say p.fine{font-size:17px;line-height:1.45;margin-top:18px;opacity:.95}
+@media(max-width:640px){#s-quality h2{font-size:30px}#s-quality .say p{font-size:16px;line-height:1.36;margin-top:6px}.facts{gap:7px;margin-top:11px}.facts div{border-radius:14px;padding:7px 12px 4px}.facts dd{font-size:19px}#s-quality .say p.fine{font-size:14.5px;margin-top:10px}}
+</style>
+<section class="scene" id="s-quality" data-scene="Quality" data-at=".6" style="--h:220vh"><div class="pin">
+  <div class="say glass" data-r="-.2 .1 2 2"><h2>What's in 100 g of oil</h2><p>All of it is fat. Most of that is monounsaturated. Each figure is a "not more than" value from our label.</p>
+  <dl class="facts"><div><dt>Trans fat</dt><dd>0 g</dd></div><div><dt>Cholesterol</dt><dd>0 g</dd></div><div><dt>Added vitamin A</dt><dd>750 mcg</dd></div><div><dt>Added vitamin D</dt><dd>11.25 mcg</dd></div></dl>
+  <p class="fine">Ingredients: filtered groundnut oil, permitted antioxidant TBHQ (food grade), vitamin A and vitamin D. Free from argemone oil. <button type="button" class="more plain" data-label>See the full label</button></p></div>
+</div></section>
+
+<!-- recipes: the picture fills the card, the name sits on glass over it -->
+<style>
+.deck{position:absolute;inset:0;perspective:1500px;transform-style:preserve-3d;pointer-events:none}
+.card{--w:clamp(250px,24.5vw,384px);position:absolute;left:50%;top:50%;width:var(--w);aspect-ratio:.80;margin:calc(var(--w)*-.60) 0 0 calc(var(--w)*-.5);padding:0;border:0;border-radius:32px;overflow:hidden;background:var(--c);color:#fff;text-align:left;cursor:pointer;box-shadow:0 40px 80px -20px #2b0600b3;pointer-events:auto;will-change:transform;visibility:hidden}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:linear-gradient(148deg,#fffffff2,#ffffff4d 24%,#ffffff26 55%,#ffffffa6);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.card img{position:absolute;left:50%;top:0;height:74%;width:auto;max-width:none;translate:-50% 0;-webkit-mask:linear-gradient(#000 82%,#0000);mask:linear-gradient(#000 82%,#0000)}
+.card span{position:absolute;inset:auto 11px 11px;padding:15px 19px 14px;line-height:1.3;border-radius:23px;--g:40,10,0;--a:.40}
+.card b{display:block;font:400 clamp(24px,1.95vw,31px)/1.08 Shrikhand,Georgia,serif}
+.card i{font-style:normal;font-weight:650}
+.card u{display:block;text-decoration:none;margin-top:7px;font-weight:700;color:var(--yellow)}
+.card:hover u{text-decoration:underline;text-underline-offset:4px}
+@media(max-aspect-ratio:1/1){.card{--w:min(74vw,380px)}}
+</style>
+<section class="scene" id="s-recipes" data-scene="Recipes" data-at=".42" style="--h:380vh"><div class="pin">
+  <div class="say glass amber" data-r="-.2 .06 .26 .36"><h2>Now cook with it</h2><p>Four dishes from Saurashtra that are made for groundnut oil.</p></div>
+  <div class="deck" id="deck"></div>
+</div></section>
+
+<!-- enquiry -->
+<style>
+.last{position:relative;color:var(--ink)}
+.intro{min-height:92vh;padding:calc(var(--bar) + 14px) var(--pad) 0}
+.intro .glass{width:min(100%,760px);margin-inline:auto;padding:clamp(20px,2.6vw,38px) clamp(20px,3vw,50px);text-align:center}
+.intro h2{color:#7a2f00}.intro p{font-size:clamp(18px,1.5vw,22px);max-width:32em;margin:12px auto 0;font-weight:500}
+.sheet{position:relative;display:grid;gap:clamp(14px,1.8vw,26px);width:min(1380px,calc(100vw - 2*clamp(10px,2vw,30px)));margin-inline:auto}
+.sheet>.glass{padding:clamp(22px,3.4vw,54px) clamp(18px,3.4vw,56px)}.sheet .l{--a:.66}
+.sheet h2{font-size:clamp(32px,3.6vw,56px);color:#00518d}
+.send{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(14px,1.8vw,26px);align-items:start}.send .glass{padding:clamp(22px,2.8vw,44px) clamp(18px,2.8vw,46px)}
+.row{display:grid;grid-template-columns:66px minmax(0,1fr) auto;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid #7a4a1538}
+.row img{height:calc(var(--k)*84px);width:auto;max-width:none;justify-self:center}.row b{display:block;line-height:1.2;font-size:20px}.row small{color:#5a4a38;font-size:16px}
+.fld{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}.fld label{font-weight:700;line-height:1.3}.fld .w{grid-column:1/-1}
+.fld input,.fld textarea{display:block;width:100%;margin-top:6px;padding:12px 16px 9px;border:0;border-radius:16px;background:#ffffffa8;box-shadow:inset 0 0 0 1.5px #7a4a1580,inset 0 2px 5px #6b34001f;font-weight:450;font-size:18px;min-height:52px}
+.fld ::placeholder{color:#6d5c48}
+.fld input:focus,.fld textarea:focus{background:#fff;box-shadow:inset 0 0 0 2px var(--blue);outline:3px solid #0c93e84d;outline-offset:0}.fld textarea{min-height:96px;resize:vertical}
+.side{--g:0,72,132;--a:.84;position:sticky;top:calc(var(--bar) + 10px)}
+.side h3{font-size:26px}.msg{background:#e9fddcf2;color:#1f2a1f;border-radius:4px 18px 18px 18px;padding:15px 18px 12px;margin:14px 0 18px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;line-height:1.4}
+.side .btn{width:100%}.side ul{list-style:none;margin:22px 0 0;padding:0;line-height:1.7}
+.ask{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:18px clamp(30px,5vw,80px)}
+.ask details{border-bottom:1px solid #7a4a1540}.ask details:last-of-type{border:0}
+.ask summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:18px 0 14px;font-weight:700;font-size:clamp(19px,1.6vw,22px);line-height:1.25}
+.ask summary::-webkit-details-marker{display:none}.ask summary::after{content:"+";flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;padding-top:3px;font-size:26px;line-height:1;color:#00518d;font-weight:500;background:#ffffff8c;box-shadow:inset 0 0 0 1.2px #fff,0 4px 10px -4px #6b340066}.ask details[open] summary::after{content:"\2212"}
+.ask details p{padding:0 50px 18px 0;max-width:42em;color:#4c3d2b}
+@media(max-width:860px){.send,.ask{grid-template-columns:1fr}.side{position:relative;top:0}}@media(max-width:460px){.fld{grid-template-columns:1fr}.row{grid-template-columns:52px minmax(0,1fr) auto;gap:10px}.step{grid-template-columns:44px 38px 44px}}
+.outro{min-height:106vh;display:flex;align-items:flex-end;padding:0 clamp(10px,2vw,30px) clamp(10px,2vw,26px)}
+.foot{--g:0,42,78;--a:.86;width:min(1380px,100%);margin-inline:auto;padding:clamp(26px,3.4vw,50px) clamp(22px,3.6vw,58px) 22px;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:26px 50px}
+.foot h2{font-size:clamp(32px,3.3vw,50px);color:var(--yellow);margin-bottom:10px}.foot h3{margin-bottom:6px}.foot ul{list-style:none;margin:0;padding:0;line-height:1.75}.foot .act{margin-top:18px}
+.foot .fine{grid-column:1/-1;border-top:1px solid #ffffff3a;padding-top:16px;font-size:16px;display:flex;flex-wrap:wrap;gap:4px 26px;justify-content:space-between}
+@media(max-width:820px){.foot{grid-template-columns:auto 1fr;gap:26px 30px}.foot>div:first-of-type{grid-column:1/-1}}
+/* phones: a glass dock with the three things people do most */
+.quick{display:none}
+@media(max-width:640px){.quick{position:fixed;inset:auto 10px 10px;z-index:18;display:grid;grid-template-columns:1.12fr .84fr 1.28fr;gap:7px;padding:7px;border-radius:99px;--a:.42}.quick .btn{min-height:48px;font-size:16.5px;padding-inline:8px}.outro{padding-bottom:84px}}
+@media(max-width:350px){.quick .btn{font-size:15px}.quick svg{display:none}}
+</style>
+<section class="last" id="s-enquiry" data-scene="Enquiry" data-at="0">
+  <div class="intro"><div class="glass l"><h2>Send your list to the mill</h2><p>Choose the packs and how many you need. The list opens in WhatsApp as a message to Umiya Oil Mill.</p></div></div>
+  <div class="sheet" id="sheet">
+    <div class="send">
+      <form class="glass l" id="form" novalidate><h2>Your list</h2><div id="rows" style="margin-top:12px"></div>
+        <div class="fld"><label for="f-name">Your name<input id="f-name" data-f="name" type="text" autocomplete="name"></label><label for="f-city">City or village<input id="f-city" data-f="city" type="text" autocomplete="address-level2"></label><label class="w" for="f-note">Anything else (optional)<textarea id="f-note" data-f="note" placeholder="For example: rate for 20 tins, delivered to Rajkot"></textarea></label></div></form>
+      <aside class="side glass"><h3>Your message</h3><p>You can change it in WhatsApp before you send.</p><div class="msg" id="msg"></div><a class="btn g" id="send" href="https://wa.me/919825235366" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Open in WhatsApp</a><ul><li>Or call <a href="tel:+919825235366">+91 98252 35366</a></li><li>or <a href="tel:+918141109511">+91 81411 09511</a></li></ul></aside>
+    </div>
+    <div class="ask glass l" id="ask"><h2>Questions people ask</h2><div>
+      <details open><summary>How is filtered oil different from refined oil?</summary><p>Filtered oil is pressed and then strained, so it keeps its own colour, smell and taste. Refined oil goes through more steps, which take most of these away.</p></details>
+      <details><summary>Why are vitamins A and D added?</summary><p>Cooking oil is one of the everyday foods that is fortified in India, to help people get enough of these vitamins. The +F mark on the pack shows that the oil is fortified.</p></details>
+      <details><summary>What does TBHQ do?</summary><p>It is a permitted antioxidant. It slows down the change that makes oil smell and taste stale.</p></details>
+      <details><summary>Why does the oil turn thick in winter?</summary><p>Groundnut oil can look cloudy or thick when it gets cold. It turns clear again at room temperature.</p></details>
+      <details><summary>How should I store it?</summary><p>Close the pack after use and keep it in a cool, dry place away from sunlight. It is best before 12 months from packaging.</p></details></div></div>
+  </div>
+  <div class="outro"><footer class="foot glass">
+    <div><h2>Umiya Oil Mill</h2>Sr. No. 179/1P, Varasada Road, Opp. Lathi Road Bypass Circle, Amreli 365601, Gujarat<div class="act"><a class="btn y" href="https://www.google.com/maps/search/?api=1&amp;query=Umiya+Oil+Mill+Varasada+Road+Amreli+365601" target="_blank" rel="noopener">Open in Google Maps</a></div></div>
+    <div><h3>Talk to us</h3><ul><li><a href="tel:+919825235366">+91 98252 35366</a></li><li><a href="tel:+918141109511">+91 81411 09511</a></li><li><a href="mailto:umiyaoilmill55@gmail.com">umiyaoilmill55@gmail.com</a></li></ul></div>
+    <div><h3>On this page</h3><ul><li><a href="#farm">Our story</a></li><li><a href="#packs">Packs</a></li><li><a href="#quality">Quality</a></li><li><a href="#recipes">Recipes</a></li><li><a href="#enquiry">Enquiry list</a></li></ul></div>
+    <p class="fine"><span>&copy; <span id="yr">2026</span> Umiya Oil Mill. FSSAI Lic. No. 10721999001231</span><span>The 3D packs and machines are for representation. The real ones may look different.</span></p>
+  </footer></div>
+</section>
+</main>
+<div class="quick glass"><a class="btn y" href="#packs">See packs</a><a class="btn o" href="tel:+919825235366">Call</a><a class="btn g" data-wa="Hello Umiya Oil Mill, I want to know more about Double Nine 99 groundnut oil." href="https://wa.me/919825235366" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a></div>
+
+<!-- phones held sideways: less height, so smaller type and less text over the 3D -->
+<style>
+@media(max-height:500px) and (min-aspect-ratio:1/1){
+  :root{--bar:58px;--pad:clamp(16px,3vw,34px)}body{font-size:16px}.glass{border-radius:20px}
+  .head{inset:6px 0 auto;height:46px;border-radius:16px}.logo{--h:35px}.list{min-height:36px;padding:8px 15px 4px;font-size:15px}.head nav a{font-size:15px;padding:8px 13px 4px}
+  .pin{padding-top:62px;padding-bottom:12px}h1,h2{font-size:29px}.say{width:44vw;padding:13px 18px 12px}.say p{font-size:15px;line-height:1.35;margin-top:6px}
+  .hero{gap:10px 24px;grid-template-columns:auto minmax(0,34vw)}.hero h1{font-size:44px}.hero .glass{padding:11px 16px 9px}.hero p{font-size:14.5px;line-height:1.35}.hero .act{display:none}
+  .packs{width:44vw;padding:8px 18px 12px}.picks{margin-inline:-9px;padding:3px}.picks a{font-size:13.5px;padding:7px 7px 4px}#info{margin-top:8px}#info h3{font-size:28px}#info .size{font-size:15.5px;margin-top:2px}#info p{font-size:14px;line-height:1.32;margin-top:3px}#info .act{margin-top:8px}#info .btn,.packs .step button{min-height:38px;height:38px;padding-block:8px 5px;font-size:15px}.hint{display:none}
+  #s-quality h2{font-size:24px}#s-quality .say p{font-size:13.5px;margin-top:4px}.facts{gap:5px;margin-top:7px}.facts div{padding:4px 10px 1px;border-radius:11px}.facts dt{font-size:13px}.facts dd{font-size:15.5px}#s-quality .say p.fine{font-size:12.5px;margin-top:6px}
+  .card{--w:min(214px,56vh);border-radius:22px}.card span{inset:auto 7px 7px;padding:9px 13px 7px;border-radius:16px}.card b{font-size:19px}.card i{font-size:13px}.card u{display:none}.gauge{height:54vh}
+}
+</style>
+<!-- recipe pop-up -->
+<style>
+dialog{border:0;padding:0;width:min(960px,calc(100vw - 24px));max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow:auto}
+dialog.glass{position:fixed;--a:.74;box-shadow:0 40px 100px #0009,inset 0 0 0 1.3px #ffffffd9}dialog.glass::after{display:none}
+dialog::backdrop{background:#2a0c0080;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.dish{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);padding:14px}.dish>img{width:100%;height:100%;object-fit:cover;border-radius:20px}
+.dish>div{padding:clamp(20px,3vw,36px)}.dish h2{font-size:clamp(31px,3.4vw,48px);color:#7a2f00;padding-right:46px}.dish .gu{font-weight:700;font-size:21px;margin-top:4px}
+.dish .meta{display:flex;flex-wrap:wrap;gap:7px;margin:13px 0 18px;font-weight:700;font-size:17px}.dish .meta span{background:#ffffff8c;box-shadow:inset 0 0 0 1.2px #fff;padding:6px 14px 3px;border-radius:99px}.dish .meta :last-child{background:var(--yellow)}
+.dish ul{columns:2;column-gap:26px;margin:6px 0 18px;padding:0;list-style:none;font-size:17px}.dish ul li{break-inside:avoid;padding:5px 0 2px;border-bottom:1px solid #7a4a1540;line-height:1.35}
+.dish ol{margin:6px 0 0;padding-left:1.3em}.dish li{padding:3px 0}.dish li::marker{font-weight:800;color:var(--blue)}
+.x{position:sticky;float:right;top:12px;margin:12px 12px -58px 0;z-index:2;width:46px;height:46px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:26px;line-height:1;cursor:pointer}
+dialog.lab{width:min(780px,calc(100vw - 20px))}.lab .wrap{width:100%;padding:12px}.lab.in .wrap{width:260%}.lab .x{float:none;display:block;left:calc(100% - 66px);margin:8px 0 -54px}.lab .zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:20px;overflow:hidden}.lab .zoom img{width:100%}.lab.in .zoom{cursor:zoom-out}
+@media(max-width:740px){.dish{grid-template-columns:1fr;padding:10px}.dish>img{aspect-ratio:1.7}.dish>div{padding:18px 12px 12px}.dish ul{columns:1}}
+/* no 3D on this device: pictures take its place */
+.flat #gl,.flat .gauge,.flat .hint,.flat .cue{display:none}
+.flat .scene{height:auto}.flat .pin{position:relative;height:auto;min-height:92vh;gap:26px;align-content:center;background:radial-gradient(circle at 60% 40%,#1b8fe8,#00305f 80%)}
+.flat .pin>*{grid-area:auto}.flat [data-r]{opacity:1!important;transform:none!important;visibility:visible!important}
+.flat .hot .pin{background:radial-gradient(circle at 60% 40%,#e8871b,#7a2a06 85%)}.flat .sun .pin{background:linear-gradient(#ffd23c,#f39a06)}.flat .last{background:linear-gradient(#ffec57,#ffb000)}
+.flat .still{display:block;max-height:52vh;width:auto;margin:auto;border-radius:20px}
+.flat .deck{position:static;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}.flat .card{position:relative;left:0;top:0;margin:0;width:auto;visibility:visible!important;transform:none!important;opacity:1!important}.flat .intro{min-height:0;padding-bottom:40px}.flat .outro{min-height:0;padding-top:40px}
+</style>
+<dialog class="glass l" id="dish" aria-labelledby="dish-name"></dialog>
+
+<script src="site.js"></script>
+<script type="module" src="world.js" onerror="DN99.flat()"></script>
+</body>
+</html>
