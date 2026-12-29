@@ -179,7 +179,7 @@ export const filler = () => {
  tint=mix(.075+.53*e*e,.05+.42*e*e,o),lit=near*(smoothstep(1.1,4.2,dot(rl,vec3(.3,.5,.2)))*(.30+.45*e)+.40*exp(-pow((c-.34)/.075,2.)))*(1.-.35*o);
  diffuseColor.a=tint+(1.-tint)*lit;outgoingLight=(mix(mix(vec3(.42,.78,1.),vec3(.085,.36,.66),e),mix(vec3(1.,.60,.03),vec3(.86,.36,.01),e),o)*tint*(1.-lit)+vec3(1.02)*lit)/diffuseColor.a;diffuseColor.a*=smoothstep(-.03,.03,vH-uW);}
 #include <opaque_fragment>`); }; m.customProgramCacheKey = () => 'plastic'; return m; }, clear = plastic({ value: -9 }, { value: -9 });
-  const soft = (d) => `float cw=fwidth(${d})*.6+1e-6,ca=smoothstep(-cw,cw,${d});if(ca<=0.)discard;diffuseColor.a*=ca;`;
+  const soft = (d) => `float cw=min(fwidth(${d}),.04)*.6+1e-6,ca=smoothstep(-cw,cw,${d});if(ca<=0.)discard;diffuseColor.a*=ca;`;
   const level = (hit, full) => { const m = oil({ glow: .98, pale: 1 }), base = m.onBeforeCompile, u = { value: 0 }, pour = { value: 0 }; m.side = THREE.DoubleSide; m.alphaToCoverage = true; m.onBeforeCompile = (s) => { base(s); s.uniforms.uL = u; s.uniforms.uP = pour; s.uniforms.uF = { value: full }; s.uniforms.uHit = { value: new THREE.Vector2(...hit) };
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vH,vC;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvH=position;vC=(inverse(modelViewMatrix)*vec4(0.,0.,0.,1.)).xyz;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vH,vC;uniform float uL,uT,uP,uF;uniform vec2 uHit;uniform mat3 normalMatrix;').replace('#include <color_fragment>', `#include <color_fragment>\nfloat dL=uL-vH.y;${soft('dL')}`)

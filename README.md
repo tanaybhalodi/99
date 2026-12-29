@@ -36,6 +36,8 @@ record that points `www` to `tanaybhalodi.github.io`.
 | `site.js` | Packs, recipes, the enquiry list and the WhatsApp message |
 | `kit.js` | The 3D tools: light, metal, plastic, glass and oil |
 | `story.js` | The mill scenes, from the farm to the filling line |
+| `pour.js` | The 15 Kg tin that pours: its path, its cap and the falling stream |
+| `oil.js` | The hot oil in the kadhai: waves, bubbles, drops and what is seen through it |
 | `cook.js` | The bhajiya: batter, frying and the jharo |
 | `world.js` | The opening scene, the packs and the camera's path |
 | `models.json`, `digits.json` | The shapes of the packs and of the big 99 |
