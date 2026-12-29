@@ -30,29 +30,30 @@ export const carrier = ({ at, Yglass, Ypan, glasses }) => {
 
   /* when each vessel is filled, in scroll. The last one is the kadhai */
   const Q = at.quality, R = at.recipes, JOB = [[Q + .062, Q + .212], [Q + .258, Q + .340], [Q + .384, Q + .448], [R - .136, R + .022]], lvl = [0, 0, 0, 0], tops = glasses.map(() => pond(.672, { slow: .55 }));
-  /* where it stands when it has poured: on the counter beside the glasses, then behind the kadhai. And where its cap lies meanwhile */
+  /* where it stands when it has poured: on the counter beside the glasses, then a little way behind the kadhai, high enough to be seen whole. And where its cap lies meanwhile */
   const REST = [V(3.08, Yglass - 3.045, .05), V()], CAP = [V(2.24, Yglass - 3.05, 1.42), V()], foot = V(NX + .17, NY - .03, NZ);
-  let way, top = 0, K = 1; const fit = (k, tall) => { K = k; const s = .80, sp = .94, up = tall ? 2.45 : 1.75, fore = tall ? .5 : 2.0, o = .11, z = -.07, A = 212, x = glasses.map((c) => c.x + o); top = Yglass - 2.9 + .16 + 5.3 * k; const y = top + .86; REST[1].set(tall ? 1.80 : 3.25, Ypan + (tall ? -.55 : -.35), -4.55); CAP[1].copy(REST[1]).add(V(-1.05, 0, 1.45));
-    /* standing: turn it by t degrees round its own middle, and say where the lip is then */
-    const stand = (at, t, k2) => { const a = t * RAD, e = foot.clone().multiplyScalar(k2); return [at.x + e.x * cos(a) + e.z * sin(a), at.y + e.y, at.z - e.x * sin(a) + e.z * cos(a), t, 0, k2]; }, a = stand(REST[0], 186, s), b = stand(REST[1], 170, sp);
-    way = path([[at.packs + .965, -.80, y + up, fore, 180, 0, s], [Q + .012, -.80, y + up, fore, 184, 0, s], [Q + .036, -1.7, y + 1.35, fore * .4, 200, 48, s],                 /* lip x, y, z, turn, tilt, size */
-      [JOB[0][0], x[0], y, z, A, 95, s], [JOB[0][1], x[0], y, z, A, 104, s], [Q + .235, mix(x[0], x[1], .5), y + .55, .1, A, 78, s], [JOB[1][0], x[1], y, z, A, 101, s], [JOB[1][1], x[1], y, z, A, 109, s], [Q + .362, mix(x[1], x[2], .5), y + .5, .1, A, 86, s], [JOB[2][0], x[2], y, z, A, 106, s], [JOB[2][1], x[2], y, z, A, 115, s],
-      [Q + .474, x[2] + .25, max(y + .5, a[1] + .9), .5, 204, 56, s], [Q + .502, mix(x[2], a[0], .72), a[1] + .75, .6, 193, 12, s], [Q + .532, ...a], [Q + .770, ...a], [Q + .800, a[0] - .5, a[1] + 1.3, 1.3, 192, 24, s], [JOB[3][0] - .006, -.70, Ypan + 3.45, -.9, 208, 106, sp], [JOB[3][1], -.70, Ypan + 3.45, -.9, 208, 139, sp], [R + .037, -.10, Ypan + 4.4, -2.5, 198, 50, sp], [R + .066, ...b], [R + 2, ...b]]); };
-  glasses.forEach((c, i) => { tops[i].visible = false; c.add(tops[i]); });
-
   /* a small clear stand behind the kadhai, like the ones on the stage */
   const base = new THREE.Group(); { const d = new THREE.Mesh(new THREE.CylinderGeometry(1.62, 1.68, .2, 120), crystal(0xfff3a8, .42, .98)), h = new THREE.Mesh(new THREE.TorusGeometry(1.67, .035, 14, 140), phy({ color: 0xffe500, roughness: .3, clearcoat: .8 })), sh = shade(3.9, 3.5, .5); d.position.y = -.1; d.renderOrder = -1; h.rotation.x = PI / 2; h.position.y = -.17; sh.position.y = .006; base.add(d, h, sh); g.add(base); }
+  let way, top = 0, K = 1; const fit = (k, tall) => { K = k; const s = .80, sp = .94, up = tall ? 2.45 : 1.75, fore = tall ? .5 : 2.0, o = .11, z = -.07, A = 212, x = glasses.map((c) => c.x + o); top = Yglass - 2.9 + .16 + 5.3 * k; const y = top + .86; const s2 = tall ? .74 : .78; REST[1].set(tall ? 1.70 : 3.5, Ypan + (tall ? 1.34 : .92), -5.5); CAP[1].copy(REST[1]).add(V(-.38, 0, 1.29 * s2 + .20)); base.scale.set(s2 * 1.18, 1, s2 * 1.18);
+    /* standing: turn it by t degrees round its own middle, and say where the lip is then */
+    const stand = (at, t, k2) => { const a = t * RAD, e = foot.clone().multiplyScalar(k2); return [at.x + e.x * cos(a) + e.z * sin(a), at.y + e.y, at.z - e.x * sin(a) + e.z * cos(a), t, 0, k2]; }, a = stand(REST[0], 186, s), b = stand(REST[1], 169, s2);
+    way = path([[at.packs + .965, -.80, y + up, fore, 180, 0, s], [Q + .012, -.80, y + up, fore, 184, 0, s], [Q + .036, -1.7, y + 1.65, fore * .8, 200, 50, s],                 /* lip x, y, z, turn, tilt, size */
+      [JOB[0][0], x[0], y, z, A, 95, s], [JOB[0][1], x[0], y, z, A, 104, s], [Q + .235, mix(x[0], x[1], .5), y + .55, .1, A, 78, s], [JOB[1][0], x[1], y, z, A, 101, s], [JOB[1][1], x[1], y, z, A, 109, s], [Q + .362, mix(x[1], x[2], .5), y + .5, .1, A, 86, s], [JOB[2][0], x[2], y, z, A, 106, s], [JOB[2][1], x[2], y, z, A, 115, s],
+      /* up, across, and down beside the glass, never through it */ [Q + .468, x[2] + .28, y + .55, .2, 204, 44, s], [Q + .492, mix(x[2], a[0], .84), y - .06, .2, 195, 20, s], [Q + .514, a[0] + .04, mix(a[1], y, .4), 0, 189, 6, s], [Q + .540, ...a], [Q + .770, ...a], [Q + .800, a[0] - .5, a[1] + 1.3, 1.3, 192, 24, s], [JOB[3][0] - .006, -.70, Ypan + 3.45, -.9, 208, 106, sp], [JOB[3][1], -.70, Ypan + 3.45, -.9, 208, 139, sp], /* up first, back while it is still high, and down only when it is well behind the rim */
+      [R + .040, -.10, Ypan + 5.2, -3.0, 199, 66, mix(sp, s2, .3)], [R + .056, b[0] - .25, b[1] + 1.5, b[2] + .35, 180, 14, mix(sp, s2, .85)], [R + .076, ...b], [R + 2, ...b]]); };
+  glasses.forEach((c, i) => { tops[i].visible = false; c.add(tops[i]); });
+
   const k = [], P0 = V(), Q0 = new THREE.Quaternion(), S0 = V(), Qa = new THREE.Quaternion(), Qb = new THREE.Quaternion(), UP = V(0, 1, 0), FW = V(0, 0, 1), lip = V(), n = V(), hold = { x: 0, y: 0, z: 0, ax: 1, ay: 0, dx: 1, dz: 0 }, m4 = new THREE.Matrix4(), L = [];
   let head = 0, tail = 0, vh = 0, vt = 0, busy = -1, tip = 1, due = 0, wasOn = false;
   /* full: how high each vessel should stand at this point of the scroll. land: the height of the surface the stream falls on */
   const full = (i, T) => { const u = clamp((T - JOB[i][0]) / (JOB[i][1] - JOB[i][0])); return i < 3 ? glasses[i].v / 54 * 4.75 * K * u : u; }, land = (i, pan) => i < 3 ? Yglass - 2.9 + .17 + lvl[i] : pan.y;
   return { g, fit, level: lvl, takes: at.packs + .664,
     draw: (T, dt, live, camY, was, pan) => {
-      const start = at.packs + .664, off = at.packs + .80, set = at.packs + .965, show = T > start; tin.visible = lid.visible = show; base.visible = T > R - .19; base.position.copy(REST[1]);
+      const start = at.packs + .664, off = at.packs + .80, set = at.packs + .965, show = T > start; tin.visible = lid.visible = show; base.visible = T > R - .19; base.position.copy(REST[1]); base.children[2].material.opacity = .05 + .45 * ss(R + .060, R + .078, T);
       /* which vessel is the tin over, and does it still need oil? */
       let i = -1; for (let j = 0; j < 4; j++) if (T > JOB[j][0] - .012 && T < JOB[j][1] + .010) i = j; const need = i >= 0 ? full(i, T) - lvl[i] : 0, unit = i < 3 ? 4.75 * K : 1, on = calm ? i >= 0 && T > JOB[i][0] && T < JOB[i][1] : i >= 0 && need > (wasOn ? .004 : .016) * unit; wasOn = on;
       tip += ((i < 0 || on ? 1 : 0) - tip) * (1 - Math.exp(-dt * 7)); if (calm) tip = 1;
-      if (show) { if (T < set) { const a = ss(start, off + .03, T), u = ss(off - .01, set, T), c0 = camY(min(T, off)), c1 = camY(set); way(set, k); let yaw = 0; for (let o = was; o; o = o.parent) yaw += o.rotation.y; const end = (k[4] - 360) * RAD, sw = calm ? 0 : (.034 * sin(live * 1.9) + .05 * sin(a * TAU)) * sin(PI * clamp((T - start) / (set - start)));
+      if (show) { if (T < set) { const a = ss(start, off + .03, T), u = ss(off - .01, set, T), c0 = camY(min(T, off)), c1 = camY(set); way(set, k); let yaw = 0; for (let o = was; o; o = o.parent) yaw += o.rotation.y; const end = k[4] * RAD, sw = calm ? 0 : (.034 * sin(live * 1.9) + .05 * sin(a * TAU)) * sin(PI * clamp((T - start) / (set - start)));
           P0.setFromMatrixPosition(was.matrixWorld); S0.setFromMatrixScale(was.matrixWorld); n.copy(foot).multiplyScalar(k[6]).applyQuaternion(Qa.setFromAxisAngle(UP, end)); const s = mix(S0.x, k[6], u);
           /* it hangs from its handle, so it swings about the handle and not about its foot. It comes forward over the edge of the stage before it goes down */
           tin.position.set(mix(P0.x, k[1] - n.x, u) + 4.3 * s * sin(sw), mix(P0.y + 1.35 * a - c0, k[2] - n.y - c1, ss(off + .045, set, T)) + camY(T), mix(mix(P0.z, 7.5, ss(start + .02, off + .024, T)), k[3] - n.z, ss(off + .058, set, T))); tin.quaternion.setFromAxisAngle(FW, sw).multiply(Qb.setFromAxisAngle(UP, mix(yaw, end, ss(off + .044, set + .004, T)))); tin.scale.setScalar(s); }
