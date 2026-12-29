@@ -42,7 +42,7 @@ record that points `www` to `tanaybhalodi.github.io`.
 | `t-*.webp` | The labels on the 3D packs |
 | `scene-*.webp` and the pack pictures | Still pictures for devices without 3D |
 
-To change the WhatsApp number, search for `919825235366` in `index.html` and `site.js`.
+To change the WhatsApp number, search for `919099009983` in `index.html` and `site.js`.
 
 ## Credits
 

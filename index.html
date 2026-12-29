@@ -138,7 +138,7 @@ main{position:relative}
 </style>
 <section class="scene" id="s-home" data-scene="Home" style="--h:175vh"><div class="pin">
   <img class="still" src="family.webp" alt="" loading="lazy">
-  <div class="hero"><h1 lang="gu" data-r="-1 -1 .22 .55">શુદ્ધ <span class="tight">સિં</span>ગતેલ</h1><div class="glass" data-r="-1 -1 .22 .55"><p>Double Nine 99 groundnut oil, made by Umiya Oil Mill in Amreli and filtered twice.</p><div class="act"><a class="btn y" href="#packs">See the packs</a><a class="btn o" data-wa="Hello Umiya Oil Mill, I want to know more about Double Nine 99 groundnut oil." href="https://wa.me/919825235366" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Ask on WhatsApp</a></div></div></div>
+  <div class="hero"><h1 lang="gu" data-r="-1 -1 .22 .55">શુદ્ધ <span class="tight">સિં</span>ગતેલ</h1><div class="glass" data-r="-1 -1 .22 .55"><p>Double Nine 99 groundnut oil, made by Umiya Oil Mill in Amreli and filtered twice.</p><div class="act"><a class="btn y" href="#packs">See the packs</a><a class="btn o" data-wa="Hello Umiya Oil Mill, I want to know more about Double Nine 99 groundnut oil." href="https://wa.me/919099009983" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Ask on WhatsApp</a></div></div></div>
   <a class="cue glass" href="#farm" data-r="-1 -1 .05 .2">Scroll to follow the oil</a>
 </div></section>
 
@@ -210,8 +210,8 @@ main{position:relative}
 @media(max-aspect-ratio:1/1){.packs{align-self:end;justify-self:center;width:min(100%,680px)}#info .size{margin-top:6px}#info .act{margin-top:14px}.hint{display:none}}
 @media(max-width:640px){.packs{padding:11px 20px 17px}.picks{margin-inline:-10px}.picks a{font-size:15.5px;padding:11px 9px 7px}#info{margin-top:15px}#info h3{font-size:37px}#info .size{font-size:18.5px;margin-top:4px}#info p{font-size:16.5px;line-height:1.38;margin-top:5px;min-height:4.14em}#info .act{gap:10px 18px;margin-top:11px}#info .act,#info .btn{font-size:16.5px}#info .btn{padding-inline:20px;min-height:46px}.packs .step button{height:46px}}
 </style>
-<section class="scene" id="s-packs" data-scene="Packs" data-at=".1" style="--h:480vh"><div class="pin">
-  <h2 class="sr">Our five packs</h2><img class="still" id="packstill" src="tin.webp" alt="">
+<section class="scene" id="s-packs" data-scene="Packs" data-at=".16" style="--h:330vh"><div class="pin">
+  <h2 class="sr">Our three packs</h2><img class="still" id="packstill" src="tin.webp" alt="">
   <div class="packs glass"><nav class="picks" id="picks" aria-label="Packs"></nav><div id="info" aria-live="polite"></div></div>
   <span class="hint glass" data-r=".02 .06 .9 .98">Drag to turn the pack</span>
 </div></section>
@@ -266,7 +266,7 @@ main{position:relative}
 .fld input:focus,.fld textarea:focus{background:#fff;box-shadow:inset 0 0 0 2px var(--blue);outline:3px solid #0c93e84d;outline-offset:0}.fld textarea{min-height:96px;resize:vertical}
 .side{--g:0,72,132;--a:.84;position:sticky;top:calc(var(--bar) + 10px)}
 .side h3{font-size:26px}.msg{background:#e9fddcf2;color:#1f2a1f;border-radius:4px 18px 18px 18px;padding:15px 18px 12px;margin:14px 0 18px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;line-height:1.4}
-.side .btn{width:100%}.side ul{list-style:none;margin:22px 0 0;padding:0;line-height:1.7}
+.side .btn{width:100%}
 .ask{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:18px clamp(30px,5vw,80px)}
 .ask details{border-bottom:1px solid #7a4a1540}.ask details:last-of-type{border:0}
 .ask summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:18px 0 14px;font-weight:700;font-size:clamp(19px,1.6vw,22px);line-height:1.25}
@@ -278,9 +278,10 @@ main{position:relative}
 .foot h2{font-size:clamp(32px,3.3vw,50px);color:var(--yellow);margin-bottom:10px}.foot h3{margin-bottom:6px}.foot ul{list-style:none;margin:0;padding:0;line-height:1.75}.foot .act{margin-top:18px}
 .foot .fine{grid-column:1/-1;border-top:1px solid #ffffff3a;padding-top:16px;font-size:16px;display:flex;flex-wrap:wrap;gap:4px 26px;justify-content:space-between}
 @media(max-width:820px){.foot{grid-template-columns:auto 1fr;gap:26px 30px}.foot>div:first-of-type{grid-column:1/-1}}
-/* phones: a glass dock with the three things people do most */
+@media(max-width:460px){.foot{grid-template-columns:1fr;gap:22px}.foot>div:last-of-type ul{display:flex;flex-wrap:wrap;gap:0 22px}}
+/* phones: a glass dock with the two things people do most */
 .quick{display:none}
-@media(max-width:640px){.quick{position:fixed;inset:auto 10px 10px;z-index:18;display:grid;grid-template-columns:1.12fr .84fr 1.28fr;gap:7px;padding:7px;border-radius:99px;--a:.42}.quick .btn{min-height:48px;font-size:16.5px;padding-inline:8px}.outro{padding-bottom:84px}}
+@media(max-width:640px){.quick{position:fixed;inset:auto 10px 10px;z-index:18;display:grid;grid-template-columns:1fr 1.12fr;gap:7px;padding:7px;border-radius:99px;--a:.42}.quick .btn{min-height:48px;font-size:16.5px;padding-inline:8px}.outro{padding-bottom:84px}}
 @media(max-width:350px){.quick .btn{font-size:15px}.quick svg{display:none}}
 </style>
 <section class="last" id="s-enquiry" data-scene="Enquiry" data-at="0">
@@ -289,7 +290,7 @@ main{position:relative}
     <div class="send">
       <form class="glass l" id="form" novalidate><h2>Your list</h2><div id="rows" style="margin-top:12px"></div>
         <div class="fld"><label for="f-name">Your name<input id="f-name" data-f="name" type="text" autocomplete="name"></label><label for="f-city">City or village<input id="f-city" data-f="city" type="text" autocomplete="address-level2"></label><label class="w" for="f-note">Anything else (optional)<textarea id="f-note" data-f="note" placeholder="For example: rate for 20 tins, delivered to Rajkot"></textarea></label></div></form>
-      <aside class="side glass"><h3>Your message</h3><p>You can change it in WhatsApp before you send.</p><div class="msg" id="msg"></div><a class="btn g" id="send" href="https://wa.me/919825235366" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Open in WhatsApp</a><ul><li>Or call <a href="tel:+919825235366">+91 98252 35366</a></li><li>or <a href="tel:+918141109511">+91 81411 09511</a></li></ul></aside>
+      <aside class="side glass"><h3>Your message</h3><p>You can change it in WhatsApp before you send.</p><div class="msg" id="msg"></div><a class="btn g" id="send" href="https://wa.me/919099009983" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Open in WhatsApp</a></aside>
     </div>
     <div class="ask glass l" id="ask"><h2>Questions people ask</h2><div>
       <details open><summary>How is filtered oil different from refined oil?</summary><p>Filtered oil is pressed and then strained, so it keeps its own colour, smell and taste. Refined oil goes through more steps, which take most of these away.</p></details>
@@ -300,13 +301,13 @@ main{position:relative}
   </div>
   <div class="outro"><footer class="foot glass">
     <div><h2>Umiya Oil Mill</h2>Sr. No. 179/1P, Varasada Road, Opp. Lathi Road Bypass Circle, Amreli 365601, Gujarat<div class="act"><a class="btn y" href="https://www.google.com/maps/search/?api=1&amp;query=Umiya+Oil+Mill+Varasada+Road+Amreli+365601" target="_blank" rel="noopener">Open in Google Maps</a></div></div>
-    <div><h3>Talk to us</h3><ul><li><a href="tel:+919825235366">+91 98252 35366</a></li><li><a href="tel:+918141109511">+91 81411 09511</a></li><li><a href="mailto:umiyaoilmill55@gmail.com">umiyaoilmill55@gmail.com</a></li></ul></div>
+    <div><h3>Talk to us</h3><ul><li>WhatsApp <a class="nb" data-wa="Hello Umiya Oil Mill, I want to know more about Double Nine 99 groundnut oil." href="https://wa.me/919099009983" target="_blank" rel="noopener">+91 90990 09983</a></li><li><a href="mailto:umiyaoilmill55@gmail.com">umiyaoilmill55@gmail.com</a></li></ul></div>
     <div><h3>On this page</h3><ul><li><a href="#farm">Our story</a></li><li><a href="#packs">Packs</a></li><li><a href="#quality">Quality</a></li><li><a href="#recipes">Recipes</a></li><li><a href="#enquiry">Enquiry list</a></li></ul></div>
     <p class="fine"><span>&copy; <span id="yr">2026</span> Umiya Oil Mill. FSSAI Lic. No. 10721999001231</span><span>The 3D packs and machines are for representation. The real ones may look different.</span></p>
   </footer></div>
 </section>
 </main>
-<div class="quick glass"><a class="btn y" href="#packs">See packs</a><a class="btn o" href="tel:+919825235366">Call</a><a class="btn g" data-wa="Hello Umiya Oil Mill, I want to know more about Double Nine 99 groundnut oil." href="https://wa.me/919825235366" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a></div>
+<div class="quick glass"><a class="btn y" href="#packs">See packs</a><a class="btn g" data-wa="Hello Umiya Oil Mill, I want to know more about Double Nine 99 groundnut oil." href="https://wa.me/919099009983" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a></div>
 
 <!-- phones held sideways: less height, so smaller type and less text over the 3D -->
 <style>

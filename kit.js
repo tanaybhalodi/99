@@ -12,15 +12,15 @@ let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 214748364
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, small = min(innerWidth, innerHeight) < 560, touch = matchMedia('(hover:none)').matches;
 
 /* ---------- files ---------- */
-let got = 0; const step = (n) => { got += n; site.loading(got / 12); };
+let got = 0; const step = (n) => { got += n; site.loading(got / 11); };
 const json = (f, n) => fetch(f).then((r) => { if (!r.ok) throw Error(f); return r.json(); }).then((d) => (step(n), d));
 const tl = new THREE.TextureLoader(), tex = (f, srgb = 1) => tl.loadAsync(f).then((t) => { if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; step(1); return t; });
-const [models, digits, t15, t5, t1, t500, tNames, tMark] = await Promise.all([json('models.json', 5), json('digits.json', 1), tex('t-15kg.webp'), tex('t-5l.webp'), tex('t-1l.webp'), tex('t-500ml.webp'), tex('t-names.webp'), tex('mark-light.webp')]);
+const [models, digits, t15, t5, t1, tNames, tMark] = await Promise.all([json('models.json', 5), json('digits.json', 1), tex('t-15kg.webp'), tex('t-5l.webp'), tex('t-1l.webp'), tex('t-names.webp'), tex('mark-light.webp')]);
 
 /* ---------- renderer ---------- */
 const R = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
 R.toneMapping = THREE.NeutralToneMapping; R.toneMappingExposure = 1.02; R.autoClear = false;
-for (const t of [t15, t5, t1, t500, tNames, tMark]) t.anisotropy = R.capabilities.getMaxAnisotropy();
+for (const t of [t15, t5, t1, tNames, tMark]) t.anisotropy = R.capabilities.getMaxAnisotropy();
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, 1, 90), time = { value: 0 };
 
 /* studio light, painted: two tall softboxes, dark flags beside them, slanted streaks in front for the metal */
@@ -108,12 +108,11 @@ const pond = (r, { hit = [0, 0], ring = 1, slow = 1, muddy = 0, glow = 1 } = {})
   m.customProgramCacheKey = () => `pond${r}|${hit}|${slow}|${muddy}|${glow}`; const o = new THREE.Mesh(new THREE.CircleGeometry(r, 180), m); o.rotation.x = -PI / 2; o.userData.ring = uR; return o; };
 const lab = (map) => { const m = phy({ map, color: 0xffffff, roughness: .5, specularIntensity: .45, clearcoat: .2, clearcoatRoughness: .16, vertexColors: true, envMapIntensity: .9, polygonOffset: true, polygonOffsetFactor: -1.5, polygonOffsetUnits: -6 });
   m.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', `vec3 lb=texture2D(map,vMapUv,${(devicePixelRatio || 1) >= 2 ? '-1.' : '-.6'}).rgb,lw=texture2D(map,vMapUv,1.1).rgb;lb=clamp(lb+(lb-lw)*.6,0.,1.);diffuseColor.rgb*=lb*.70;`).replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance+=lb*vColor*.34;'); }; return m; };
-const jarTex = t15.clone(); jarTex.repeat.set(1, 1240 / 1588); jarTex.offset.set(0, 1 - 1240 / 1588); jarTex.needsUpdate = true;
 const MAT = {
   steel: std({ color: 0xe6e8ec, metalness: 1, roughness: .2, vertexColors: true, envMapIntensity: 1.45 }), blue: phy({ color: 0x0d56a6, roughness: .34, clearcoat: .5, clearcoatRoughness: .16, vertexColors: true }),
   white: phy({ color: 0xe9ecef, roughness: .4, vertexColors: true }), yellow: phy({ color: 0xf9c800, roughness: .38, clearcoat: .6, clearcoatRoughness: .16, vertexColors: true, envMapIntensity: 1.05 }),
   oil: oil({ glow: .95, pale: 1 }), pet: edgeAlpha(phy({ color: 0xffffff, roughness: .05, envMapIntensity: 1.9, side: THREE.DoubleSide }), .10, .8),
-  'label:label_crop.png': lab(t15), 'label:lab_15kg.png': lab(jarTex), 'label:lab_5l.png': lab(t5), 'label:wrap_1l.png': lab(t1), 'label:wrap_500.png': lab(t500),
+  'label:label_crop.png': lab(t15), 'label:lab_5l.png': lab(t5), 'label:wrap_1l.png': lab(t1),
 };
 /* the gold of the logo: light at the top, deep in the middle, with a slow glint across the face */
 const goldFace = std({ color: 0xffffff, metalness: 1, roughness: .3, envMapIntensity: .5 }), goldSide = std({ color: 0xffffff, metalness: 1, roughness: .2, envMapIntensity: 1.35 });

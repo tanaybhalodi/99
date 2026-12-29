@@ -2,15 +2,13 @@
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],root=document.documentElement;
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{if(a===b)return x>=a?1:0;const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,WA='https://wa.me/919825235366?text=';
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,WA='https://wa.me/919099009983?text=';
 
 /* ---------- content ---------- */
 const PACKS=[
  {id:'tin',name:'15 Kg tin',tab:'15 Kg tin',size:'16.484 litres',k:.93,say:'The metal tin that shops, caterers and big families know well, with a carry handle and a pour cap.'},
- {id:'jar',name:'15 Kg jar',tab:'15 Kg jar',full:'15 Kg jar with tap',size:'16.484 litres, with a tap',k:1,say:'Keep it in one place and fill your kitchen bottle from the tap. The wide lid makes it easy to clean and use again.'},
  {id:'can',name:'5 L can',tab:'5 L can',size:'5 litres',k:.65,say:'For a home that cooks with groundnut oil every day. The side handle makes it easy to lift and pour.'},
- {id:'bottle',name:'1 L bottle',tab:'1 L',size:'1 litre',k:.61,say:'The one to keep next to the stove. The bottle is clear, so you can see how much is left.'},
- {id:'small',name:'500 ml bottle',tab:'500 ml',size:'500 ml',k:.52,say:'For one or two people, or for trying the oil before you buy a bigger pack.'}];
+ {id:'bottle',name:'1 L bottle',tab:'1 L bottle',size:'1 litre',k:.61,say:'The one to keep next to the stove. The bottle is clear, so you can see how much is left.'}];
 const DISHES=[
  {id:'bhajiya',img:'dish-bhajiya.webp',c:'#2a1c15',en:'Bhajiya',gu:'બટાકા અને મરચાંના ભજિયા',time:'30 minutes',serves:'Serves 4',oil:'Oil for frying',
   need:['2 potatoes','6 long green chillies','1½ cups besan','1 tsp chilli powder','½ tsp turmeric','½ tsp ajwain','A pinch of hing','A pinch of baking soda','Salt','Groundnut oil for deep frying'],
@@ -53,14 +51,14 @@ let first=true;const paint=()=>{const T=where(),y=scrollY;root.style.setProperty
  for(const s of secs){if(!first&&(y<s.top-vh*1.1||y>s.end+vh*1.1))continue;const p=clamp((y-s.top)/(s.end-s.top)),en=clamp(1-(s.top-y)/vh);
   for(const {e,r}of s.parts){const a=ss(r[0],r[1],p-(1-en)*.3),b=ss(r[2],r[3],p),o=a*(1-b);e.style.opacity=o.toFixed(3);e.style.visibility=o<.02?'hidden':'visible';e.style.transform=calm?'none':`translate3d(0,${((1-a)*70-b*90).toFixed(1)}px,0)`}
   for(const b of bars)if(b.s===s)b.i.forEach((e,i)=>e.style.setProperty('--p',i<b.n?1:i>b.n?0:Math.max(.06,p).toFixed(3)));for(const k of chips)if(k.s===s)k.c.forEach((e,i)=>e.classList.toggle('on',p>=k.at[i]));
-  if(s.id==='packs')show(Math.min(4,Math.floor(p*5)));
+  if(s.id==='packs')show(Math.min(PACKS.length-1,Math.floor(p*PACKS.length)));
   if(s.id==='recipes'){const f=clamp((p-.571)/.4)*(cards.length-1)-(1-ss(.443,.568,p))*3.2,W=cards[0].offsetWidth*1.12;cards.forEach((c,i)=>{const d=i-f,v=Math.abs(d)<2.7&&p>.428;c.style.visibility=v?'visible':'hidden';if(v){c.style.transform=`translate3d(${(d*W).toFixed(1)}px,${(Math.abs(d)*16).toFixed(1)}px,${(-Math.abs(d)*190).toFixed(1)}px) rotateY(${(-clamp(d,-2,2)*26).toFixed(2)}deg) rotateZ(${(d*2.2).toFixed(2)}deg)`;c.style.zIndex=9-Math.round(Math.abs(d)*2);c.style.opacity=clamp(2.7-Math.abs(d)).toFixed(3)}})}}first=false};
 let ask=0;const onScroll=()=>{if(!ask)ask=requestAnimationFrame(()=>{ask=0;paint()})};
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{measure();paint()});new ResizeObserver(()=>{measure();onScroll()}).observe($('main'));
 
-/* ---------- links: #packs, #jar, #sev-tameta and so on ---------- */
+/* ---------- links: #packs, #can, #sev-tameta and so on ---------- */
 const go=(h,jump)=>{const y=(s,p)=>s.top+(s.end-s.top)*p,by=id=>secs.find(s=>s.id===id),i=PACKS.findIndex(p=>p.id===h),d=DISHES.find(d=>d.id===h);let t=0;measure();
- if(i>=0){if(flat())show(i);t=y(by('packs'),(i+.5)/5)}else if(d){t=y(by('recipes'),.571+.4*DISHES.indexOf(d)/(DISHES.length-1));openDish(d)}else if(h==='questions')t=$('#ask').getBoundingClientRect().top+scrollY-90;else if(h==='enquiry')t=$('#sheet').getBoundingClientRect().top+scrollY-vh*.3;else{const s=by(h);if(s)t=flat()?s.top:s.id==='home'?0:y(s,s.at)}
+ if(i>=0){if(flat())show(i);t=y(by('packs'),(i+.5)/PACKS.length)}else if(d){t=y(by('recipes'),.571+.4*DISHES.indexOf(d)/(DISHES.length-1));openDish(d)}else if(h==='questions')t=$('#ask').getBoundingClientRect().top+scrollY-90;else if(h==='enquiry')t=$('#sheet').getBoundingClientRect().top+scrollY-vh*.3;else{const s=by(h);if(s)t=flat()?s.top:s.id==='home'?0:y(s,s.at)}
  scrollTo({top:t,behavior:jump||calm?'auto':'smooth'})};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();const h=a.hash.slice(1);if(location.hash!==a.hash)history.replaceState(null,'',a.hash);go(h)}});
 addEventListener('hashchange',()=>go(location.hash.slice(1)||'home'));
