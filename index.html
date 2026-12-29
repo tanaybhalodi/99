@@ -233,11 +233,14 @@ main{position:relative}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 0}
 .facts div{background:#ffffff1a;box-shadow:inset 0 0 0 1.2px #ffffff33,inset 0 1px 0 #ffffff59;border-radius:17px;padding:12px 16px 9px}.facts dt{line-height:1.25;font-size:.93em}.facts dd{margin:0;font-weight:750;font-size:25px;line-height:1.2;color:var(--yellow)}
 .say p.fine{font-size:17px;line-height:1.45;margin-top:18px;opacity:.95}
-@media(max-width:640px){#s-quality h2{font-size:30px}#s-quality .say p{font-size:16px;line-height:1.36;margin-top:6px}.facts{gap:7px;margin-top:11px}.facts div{border-radius:14px;padding:7px 12px 4px}.facts dd{font-size:19px}#s-quality .say p.fine{font-size:14.5px;margin-top:10px}}
+@media(max-width:640px){#s-quality h2{font-size:min(30px,7.45vw)}#s-quality .say p{font-size:16px;line-height:1.36;margin-top:6px}.facts{gap:7px;margin-top:11px}.facts div{border-radius:14px;padding:7px 12px 4px}.facts dd{font-size:19px}#s-quality .say p.fine{font-size:14.5px;margin-top:10px}}
+/* small phones: a tighter box, so that the tubes and the tin stay in view above it */
+@media(max-width:640px) and (max-height:720px){#s-quality .say{padding:13px 17px 11px}#s-quality .say p{font-size:14.5px;line-height:1.3;margin-top:4px}.facts{gap:6px;margin-top:8px}.facts div{border-radius:12px;padding:5px 11px 2px}.facts dt{font-size:13px;line-height:1.2}.facts dd{font-size:16px;line-height:1.15}#s-quality .say p.fine{font-size:12.5px;line-height:1.34;margin-top:7px}}
+@media(max-width:640px) and (max-height:600px){#s-quality .say p{font-size:13.5px;line-height:1.26}.facts{gap:5px;margin-top:6px}.facts div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 6px;padding:4px 10px 1px}.facts dt{font-size:12px}.facts dd{font-size:14px}#s-quality .say p.fine{font-size:12px;line-height:1.3;margin-top:5px}}
 </style>
-<section class="scene" id="s-quality" data-scene="Quality" data-at=".82" style="--h:470vh"><div class="pin">
+<section class="scene" id="s-quality" data-scene="Quality" data-at=".48" style="--h:245vh"><div class="pin">
   <img class="still" src="scene-glass.webp" alt="" loading="lazy">
-  <div class="say glass" data-r=".64 .74 2 2"><h2>What's in 100 g of oil</h2><p>All of it is fat. Most of that is monounsaturated. Each figure is a "not more than" value from our label.</p>
+  <div class="say glass" data-r="-.12 .12 .81 .89"><h2>What's in 100 g of oil</h2><p>All of it is fat. Most of that is monounsaturated. Each figure is a "not more than" value from our label.</p>
   <dl class="facts"><div><dt>Trans fat</dt><dd>0 g</dd></div><div><dt>Cholesterol</dt><dd>0 g</dd></div><div><dt>Added vitamin A</dt><dd>750 mcg</dd></div><div><dt>Added vitamin D</dt><dd>11.25 mcg</dd></div></dl>
   <p class="fine">Ingredients: filtered groundnut oil, permitted antioxidant TBHQ (food grade), vitamin A and vitamin D. Free from argemone oil. <button type="button" class="more plain" data-label>See the full label</button></p></div>
 </div></section>
