@@ -48,4 +48,5 @@ To change the WhatsApp number, search for `919099009983` in `index.html` and `si
 
 - 3D library: [three.js](https://threejs.org) 0.170, MIT licence.
 - Fonts: Anek (Latin and Gujarati) and Shrikhand, SIL Open Font License 1.1.
+- WhatsApp icon: [Simple Icons](https://simpleicons.org), CC0 1.0. WhatsApp is a trademark of WhatsApp LLC.
 - The Double Nine 99 name, logo and labels belong to Umiya Oil Mill.
