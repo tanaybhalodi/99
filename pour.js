@@ -23,9 +23,8 @@ const stream = (mat, N = small ? 64 : 88, M = small ? 12 : 16) => { const n = (N
 /* at: the scene numbers. where: heights of the glasses and the pan. glasses: [{ x, v, set(level) }] */
 export const carrier = ({ at, Yglass, Ypan, glasses }) => {
   const g = new THREE.Group(), tin = new THREE.Group(), lid = new THREE.Group(), NX = .83, NZ = .55, NY = 3.742, CY = 3.752; g.add(tin, lid);
-  { const by = {}; models.tin.forEach((e, i) => { if (i !== 14) (by[e.m] ??= []).push(part(e)); }); /* sheet steel is never quite flat: a slight swell in every wall lets the light run across it */
-    const sheet = MAT.steel.clone(); sheet.onBeforeCompile = (s) => { s.vertexShader = s.vertexShader.replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\nobjectNormal=normalize(objectNormal+vec3(position.x,position.y-1.8,position.z)*vec3(.085,.075,.085)*(1.-abs(objectNormal)));'); }; sheet.customProgramCacheKey = () => 'sheet';
-    for (const m in by) tin.add(new THREE.Mesh(by[m].length > 1 ? merged(by[m]) : by[m][0], m === 'steel' ? sheet : MAT[m])); const c = part(models.tin[14]); c.translate(-NX, -CY, -NZ); lid.add(new THREE.Mesh(c, MAT[models.tin[14].m]));
+  { const by = {}; models.tin.forEach((e, i) => { if (i !== 14) (by[e.m] ??= []).push(part(e)); });
+    for (const m in by) tin.add(new THREE.Mesh(by[m].length > 1 ? merged(by[m]) : by[m][0], MAT[m === 'steel' ? 'sheet' : m])); const c = part(models.tin[14]); c.translate(-NX, -CY, -NZ); lid.add(new THREE.Mesh(c, MAT[models.tin[14].m]));
     const mouth = pond(.212, { slow: 1.6, ring: 0 }); mouth.position.set(NX, NY, NZ); tin.add(mouth); }
   const flow = stream(oil({ flow: .012, glow: .97 })), bead = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 18, 14), oil({ glow: 1.1, pale: 1 }), 10); bead.count = 0; bead.frustumCulled = false; g.add(flow, bead);
 
@@ -47,13 +46,16 @@ export const carrier = ({ at, Yglass, Ypan, glasses }) => {
   let head = 0, tail = 0, vh = 0, vt = 0, busy = -1, tip = 1, due = 0, wasOn = false;
   /* full: how high each vessel should stand at this point of the scroll. land: the height of the surface the stream falls on */
   const full = (i, T) => { const u = clamp((T - JOB[i][0]) / (JOB[i][1] - JOB[i][0])); return i < 3 ? glasses[i].v / 54 * 4.75 * K * u : u; }, land = (i, pan) => i < 3 ? Yglass - 2.9 + .17 + lvl[i] : pan.y;
-  return { g, fit, level: lvl, takes: at.packs + .80,
+  return { g, fit, level: lvl, takes: at.packs + .664,
     draw: (T, dt, live, camY, was, pan) => {
-      const start = at.packs + .80, set = at.packs + .965, show = T > start; tin.visible = lid.visible = show; base.visible = T > R - .19; base.position.copy(REST[1]);
+      const start = at.packs + .664, off = at.packs + .80, set = at.packs + .965, show = T > start; tin.visible = lid.visible = show; base.visible = T > R - .19; base.position.copy(REST[1]);
       /* which vessel is the tin over, and does it still need oil? */
       let i = -1; for (let j = 0; j < 4; j++) if (T > JOB[j][0] - .012 && T < JOB[j][1] + .010) i = j; const need = i >= 0 ? full(i, T) - lvl[i] : 0, unit = i < 3 ? 4.75 * K : 1, on = calm ? i >= 0 && T > JOB[i][0] && T < JOB[i][1] : i >= 0 && need > (wasOn ? .004 : .016) * unit; wasOn = on;
       tip += ((i < 0 || on ? 1 : 0) - tip) * (1 - Math.exp(-dt * 7)); if (calm) tip = 1;
-      if (show) { if (T < set) { const u = ss(start, set, T); way(set, k); Q0.setFromRotationMatrix(m4.extractRotation(was.matrixWorld)); P0.setFromMatrixPosition(was.matrixWorld); S0.setFromMatrixScale(was.matrixWorld); Qa.setFromAxisAngle(UP, (k[4] - 360) * RAD); n.copy(foot).multiplyScalar(k[6]).applyQuaternion(Qa); const c0 = camY(start), c1 = camY(set), c = camY(T); tin.position.set(mix(P0.x, k[1] - n.x, u), mix(P0.y - c0, k[2] - n.y - c1, ss(0, .92, u)) + c, mix(P0.z, k[3] - n.z, u) + 1.5 * sin(PI * u)); tin.quaternion.slerpQuaternions(Q0, Qa, u); if (!calm) tin.quaternion.multiply(Qb.setFromAxisAngle(FW, .05 * sin(live * 1.2) * sin(PI * u))); tin.scale.setScalar(mix(S0.x, k[6], u)); }
+      if (show) { if (T < set) { const a = ss(start, off + .03, T), u = ss(off - .01, set, T), c0 = camY(min(T, off)), c1 = camY(set); way(set, k); let yaw = 0; for (let o = was; o; o = o.parent) yaw += o.rotation.y; const end = (k[4] - 360) * RAD, sw = calm ? 0 : (.034 * sin(live * 1.9) + .05 * sin(a * TAU)) * sin(PI * clamp((T - start) / (set - start)));
+          P0.setFromMatrixPosition(was.matrixWorld); S0.setFromMatrixScale(was.matrixWorld); n.copy(foot).multiplyScalar(k[6]).applyQuaternion(Qa.setFromAxisAngle(UP, end)); const s = mix(S0.x, k[6], u);
+          /* it hangs from its handle, so it swings about the handle and not about its foot. It comes forward over the edge of the stage before it goes down */
+          tin.position.set(mix(P0.x, k[1] - n.x, u) + 4.3 * s * sin(sw), mix(P0.y + 1.35 * a - c0, k[2] - n.y - c1, ss(off + .045, set, T)) + camY(T), mix(mix(P0.z, 7.5, ss(start + .02, off + .024, T)), k[3] - n.z, ss(off + .058, set, T))); tin.quaternion.setFromAxisAngle(FW, sw).multiply(Qb.setFromAxisAngle(UP, mix(yaw, end, ss(off + .044, set + .004, T)))); tin.scale.setScalar(s); }
         else { way(T, k); const th = k[5] - (1 - tip) * 11, sway = calm ? 0 : .7 * sin(live * 1.7) * min(1, k[5] / 20); Qa.setFromAxisAngle(UP, k[4] * RAD).multiply(Qb.setFromAxisAngle(FW, -(th + sway) * RAD)); tin.quaternion.copy(Qa); tin.scale.setScalar(k[6]); n.copy(foot).multiplyScalar(k[6]).applyQuaternion(Qa); tin.position.set(k[1] - n.x, k[2] - n.y + (1 - tip) * .10, k[3] - n.z); }
         tin.updateMatrixWorld(true);
         /* the cap: three turns and off, lies down beside the tin, and is screwed on again when the tin has been put down */

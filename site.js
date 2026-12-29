@@ -6,9 +6,9 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,WA='https://wa.
 
 /* ---------- content ---------- */
 const PACKS=[
- {id:'tin',name:'15 Kg tin',tab:'15 Kg tin',size:'16.484 litres',k:.93,say:'The metal tin that shops, caterers and big families know well, with a carry handle and a pour cap.'},
+ {id:'bottle',name:'1 L bottle',tab:'1 L bottle',size:'1 litre',k:.61,say:'The one to keep next to the stove. The bottle is clear, so you can see how much is left.'},
  {id:'can',name:'5 L can',tab:'5 L can',size:'5 litres',k:.65,say:'For a home that cooks with groundnut oil every day. The side handle makes it easy to lift and pour.'},
- {id:'bottle',name:'1 L bottle',tab:'1 L bottle',size:'1 litre',k:.61,say:'The one to keep next to the stove. The bottle is clear, so you can see how much is left.'}];
+ {id:'tin',name:'15 Kg tin',tab:'15 Kg tin',size:'16.484 litres',k:.93,say:'The metal tin that shops, caterers and big families know well, with a carry handle and a pour cap.'}];
 const DISHES=[
  {id:'bhajiya',img:'dish-bhajiya.webp',c:'#2a1c15',en:'Bhajiya',gu:'બટાકા અને મરચાંના ભજિયા',time:'30 minutes',serves:'Serves 4',oil:'Oil for frying',
   need:['2 potatoes','6 long green chillies','1½ cups besan','1 tsp chilli powder','½ tsp turmeric','½ tsp ajwain','A pinch of hing','A pinch of baking soda','Salt','Groundnut oil for deep frying'],
@@ -43,7 +43,8 @@ $('#gauge').innerHTML=secs.map((s,i)=>`<a href="#${s.id}" style="top:${i/(N-1)*1
 const STEPS=[['farm','the farm'],['sort','cleaning and sorting'],['roast','roasting'],['press','pressing'],['filter','filtration'],['fill','filling']],AT=Object.fromEntries(secs.map((s,i)=>[s.id,i])),LIGHT=[[AT.farm-.13,AT.farm+.93],[AT.filter+.5,AT.packs+.93],[AT.enquiry-.07,99]];
 const bars=$$('.steps').map(e=>{const n=STEPS.findIndex(s=>s[0]===e.dataset.step);e.setAttribute('aria-label',`From farm to bottle, step ${n+1} of 6`);e.innerHTML=STEPS.map(([id,name],i)=>`<a href="#${id}" aria-label="Step ${i+1}: ${name}"${i===n?' aria-current="step"':''}><i></i></a>`).join('')+`<span>Step ${n+1} of 6</span>`;return{n,s:secs[AT[e.dataset.step]],i:$$('i',e)}});
 const chips=$$('.chips').map(e=>({at:e.dataset.on.split(' ').map(Number),c:[...e.children],s:secs.find(s=>s.el.contains(e))}));
-let now=-1;const cards=$$('.card'),flat=()=>root.classList.contains('flat');
+/* the packs share the first part of their scene. In the rest of it the tin is lifted off the stage */
+const REST=.77;let now=-1;const cards=$$('.card'),flat=()=>root.classList.contains('flat');
 const show=i=>{if(i===now)return;now=i;const p=PACKS[i];$('#info').innerHTML=`<h3>${p.name}</h3><div class="size">${p.size}${/Kg/.test(p.name)?'<button type="button" class="more plain" data-label>See the label</button>':''}</div><p>${p.say}</p><div class="act"><div data-add="${p.id}"></div><a class="more" target="_blank" rel="noopener" href="${WA+encodeURIComponent(`Hello Umiya Oil Mill, what is the rate for the Double Nine 99 ${full(p)}?`)}">Ask the rate</a></div>`;$('#packstill').src=p.id+'.webp';$('#packstill').alt=full(p);
  $$('#picks a').forEach((a,n)=>{if(n===i){a.setAttribute('aria-current','true');const b=$('#picks');b.scrollTo?.({left:a.offsetLeft-b.clientWidth/2+a.offsetWidth/2,behavior:calm?'auto':'smooth'})}else a.removeAttribute('aria-current')});sync()};
 let first=true;const paint=()=>{const T=where(),y=scrollY;root.style.setProperty('--t',(T>=N-1?1:T/(N-1)).toFixed(4));root.classList.toggle('light',LIGHT.some(([a,b])=>T>a&&T<b));
@@ -51,14 +52,14 @@ let first=true;const paint=()=>{const T=where(),y=scrollY;root.style.setProperty
  for(const s of secs){if(!first&&(y<s.top-vh*1.1||y>s.end+vh*1.1))continue;const p=clamp((y-s.top)/(s.end-s.top)),en=clamp(1-(s.top-y)/vh);
   for(const {e,r}of s.parts){const a=ss(r[0],r[1],p-(1-en)*.3),b=ss(r[2],r[3],p),o=a*(1-b);e.style.opacity=o.toFixed(3);e.style.visibility=o<.02?'hidden':'visible';e.style.transform=calm?'none':`translate3d(0,${((1-a)*70-b*90).toFixed(1)}px,0)`}
   for(const b of bars)if(b.s===s)b.i.forEach((e,i)=>e.style.setProperty('--p',i<b.n?1:i>b.n?0:Math.max(.06,p).toFixed(3)));for(const k of chips)if(k.s===s)k.c.forEach((e,i)=>e.classList.toggle('on',p>=k.at[i]));
-  if(s.id==='packs')show(Math.min(PACKS.length-1,Math.floor(p*PACKS.length)));
+  if(s.id==='packs')show(Math.min(PACKS.length-1,Math.floor(p/REST*PACKS.length)));
   if(s.id==='recipes'){const f=clamp((p-.571)/.4)*(cards.length-1)-(1-ss(.443,.568,p))*3.2,W=cards[0].offsetWidth*1.12;cards.forEach((c,i)=>{const d=i-f,v=Math.abs(d)<2.7&&p>.428;c.style.visibility=v?'visible':'hidden';if(v){c.style.transform=`translate3d(${(d*W).toFixed(1)}px,${(Math.abs(d)*16).toFixed(1)}px,${(-Math.abs(d)*190).toFixed(1)}px) rotateY(${(-clamp(d,-2,2)*26).toFixed(2)}deg) rotateZ(${(d*2.2).toFixed(2)}deg)`;c.style.zIndex=9-Math.round(Math.abs(d)*2);c.style.opacity=clamp(2.7-Math.abs(d)).toFixed(3)}})}}first=false};
 let ask=0;const onScroll=()=>{if(!ask)ask=requestAnimationFrame(()=>{ask=0;paint()})};
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{measure();paint()});new ResizeObserver(()=>{measure();onScroll()}).observe($('main'));
 
 /* ---------- links: #packs, #can, #sev-tameta and so on ---------- */
 const go=(h,jump)=>{const y=(s,p)=>s.top+(s.end-s.top)*p,by=id=>secs.find(s=>s.id===id),i=PACKS.findIndex(p=>p.id===h),d=DISHES.find(d=>d.id===h);let t=0;measure();
- if(i>=0){if(flat())show(i);t=y(by('packs'),(i+.5)/PACKS.length)}else if(d){t=y(by('recipes'),.571+.4*DISHES.indexOf(d)/(DISHES.length-1));openDish(d)}else if(h==='questions')t=$('#ask').getBoundingClientRect().top+scrollY-90;else if(h==='enquiry')t=$('#sheet').getBoundingClientRect().top+scrollY-vh*.3;else{const s=by(h);if(s)t=flat()?s.top:s.id==='home'?0:y(s,s.at)}
+ if(i>=0){if(flat())show(i);t=y(by('packs'),(i+.5)/PACKS.length*REST)}else if(d){t=y(by('recipes'),.571+.4*DISHES.indexOf(d)/(DISHES.length-1));openDish(d)}else if(h==='questions')t=$('#ask').getBoundingClientRect().top+scrollY-90;else if(h==='enquiry')t=$('#sheet').getBoundingClientRect().top+scrollY-vh*.3;else{const s=by(h);if(s)t=flat()?s.top:s.id==='home'?0:y(s,s.at)}
  scrollTo({top:t,behavior:jump||calm?'auto':'smooth'})};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();const h=a.hash.slice(1);if(location.hash!==a.hash)history.replaceState(null,'',a.hash);go(h)}});
 addEventListener('hashchange',()=>go(location.hash.slice(1)||'home'));
@@ -87,7 +88,7 @@ const fill=()=>$$('[data-f]').forEach(i=>i.value=S.f[i.dataset.f]);$$('[data-wa]
 
 /* ---------- hand over to the 3D ---------- */
 let done=false;const open=()=>{if(done)return;done=true;measure();paint();$('#load').classList.add('go');if(location.hash)go(location.hash.slice(1),true)};
-window.DN99={where,at:Object.fromEntries(secs.map((s,i)=>[s.id,i])),stamp:()=>stamp,panels:()=>secs.flatMap((s,at)=>texts[s.id].filter(e=>e.offsetWidth&&(e.matches('.glass')||e.querySelector('.glass'))).map(e=>{const g=e.matches('.glass')?e:e.querySelector('.glass')||e,r=(s.parts.find(p=>p.e===e)||{r:[0,0,.9,1]}).r;let x=0,y=0;for(let n=g;n&&!n.matches('.pin');n=n.offsetParent){x+=n.offsetLeft;y+=n.offsetTop}return{at,r,x,y,w:g.offsetWidth,h:g.offsetHeight}})),head:()=>{const r=$('.head').getBoundingClientRect();return r.bottom+r.height*.38},low:(id,i)=>(texts[id][i]||texts[id][0]).offsetTop,intro:()=>$('.intro .glass').offsetTop+$('.intro .glass').offsetHeight+16,loading:f=>{root.style.setProperty('--load',f.toFixed(3));$('#pct').textContent=Math.round(clamp(f)*100)},ready:open,flat:()=>{if(done)return;root.classList.add('flat');show(0);open()}};
+window.DN99={where,rest:REST,at:Object.fromEntries(secs.map((s,i)=>[s.id,i])),stamp:()=>stamp,panels:()=>secs.flatMap((s,at)=>texts[s.id].filter(e=>e.offsetWidth&&(e.matches('.glass')||e.querySelector('.glass'))).map(e=>{const g=e.matches('.glass')?e:e.querySelector('.glass')||e,r=(s.parts.find(p=>p.e===e)||{r:[0,0,.9,1]}).r;let x=0,y=0;for(let n=g;n&&!n.matches('.pin');n=n.offsetParent){x+=n.offsetLeft;y+=n.offsetTop}return{at,r,x,y,w:g.offsetWidth,h:g.offsetHeight}})),head:()=>{const r=$('.head').getBoundingClientRect();return r.bottom+r.height*.38},low:(id,i)=>(texts[id][i]||texts[id][0]).offsetTop,intro:()=>$('.intro .glass').offsetTop+$('.intro .glass').offsetHeight+16,loading:f=>{root.style.setProperty('--load',f.toFixed(3));$('#pct').textContent=Math.round(clamp(f)*100)},ready:open,flat:()=>{if(done)return;root.classList.add('flat');show(0);open()}};
 addEventListener('unhandledrejection',()=>DN99.flat());addEventListener('error',e=>{if(!done&&/world|three/.test(e.filename||''))DN99.flat()});setTimeout(()=>DN99.flat(),25000);
 if(!document.createElement('canvas').getContext('webgl2'))DN99.flat();
 fill();measure();show(0);sync();paint();
