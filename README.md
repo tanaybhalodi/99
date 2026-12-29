@@ -20,7 +20,13 @@ Then open http://localhost:8000
 
 1. In this repository, open **Settings**, then **Pages**.
 2. Under **Branch**, choose `main` and `/ (root)`, then press **Save**.
-3. After a minute or two the website is at https://tanaybhalodi.github.io/99/
+3. After a minute or two the website is at https://99oils.com
+   (the older address, https://tanaybhalodi.github.io/99/, forwards to it)
+
+The `CNAME` file holds the domain name, so keep it in the repository. The domain's own
+settings, at the company it was bought from, are four `A` records for `@`
+(185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153) and one `CNAME`
+record that points `www` to `tanaybhalodi.github.io`.
 
 ## Which file does what
 
